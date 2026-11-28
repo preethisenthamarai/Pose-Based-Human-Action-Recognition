@@ -1,0 +1,22 @@
+# Environment
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Raw videos and extracted keypoints are large / personal - not committed
+data/raw/*/*
+!data/raw/*/.gitkeep
+data/keypoints/*
+!data/keypoints/.gitkeep
+
+# Raw demo recordings (the small GIF in docs/ IS committed)
+outputs/*
+!outputs/.gitkeep
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,125 @@
+{
+  "dataset": {
+    "videos_total": 457,
+    "videos_own": 35,
+    "videos_hmdb51": 422,
+    "videos_utd": 0,
+    "people": [
+      "p1"
+    ],
+    "videos_per_action": {
+      "standing": 101,
+      "waving": 90,
+      "walking": 86,
+      "clapping": 93,
+      "punching_kicking": 87
+    },
+    "videos_split": {
+      "train": 322,
+      "val": 65,
+      "test": 70
+    },
+    "windows_split": {
+      "train": 2202,
+      "val": 510,
+      "test": 530
+    }
+  },
+  "baseline": {
+    "accuracy": 0.37735849056603776,
+    "macro_f1": 0.3657036504643843,
+    "top_confusions": [
+      {
+        "true": "clapping",
+        "predicted": "punching_kicking",
+        "count": 52
+      },
+      {
+        "true": "waving",
+        "predicted": "punching_kicking",
+        "count": 42
+      },
+      {
+        "true": "walking",
+        "predicted": "standing",
+        "count": 28
+      }
+    ]
+  },
+  "lstm": {
+    "accuracy": 0.6679245283018868,
+    "macro_f1": 0.6303391637756823,
+    "best_val_accuracy": 0.6019607843137255,
+    "by_source": {
+      "HMDB51": {
+        "windows": 311,
+        "accuracy": 0.5144694533762058
+      },
+      "own": {
+        "windows": 219,
+        "accuracy": 0.8858447488584474
+      }
+    },
+    "top_confusions": [
+      {
+        "true": "punching_kicking",
+        "predicted": "clapping",
+        "count": 28
+      },
+      {
+        "true": "waving",
+        "predicted": "walking",
+        "count": 24
+      },
+      {
+        "true": "punching_kicking",
+        "predicted": "standing",
+        "count": 19
+      }
+    ],
+    "per_class": {
+      "standing": {
+        "precision": 0.606,
+        "recall": 0.723,
+        "f1-score": 0.659,
+        "support": 83.0
+      },
+      "waving": {
+        "precision": 0.867,
+        "recall": 0.698,
+        "f1-score": 0.773,
+        "support": 149.0
+      },
+      "walking": {
+        "precision": 0.675,
+        "recall": 0.587,
+        "f1-score": 0.628,
+        "support": 92.0
+      },
+      "clapping": {
+        "precision": 0.689,
+        "recall": 0.883,
+        "f1-score": 0.774,
+        "support": 128.0
+      },
+      "punching_kicking": {
+        "precision": 0.343,
+        "recall": 0.295,
+        "f1-score": 0.317,
+        "support": 78.0
+      }
+    }
+  },
+  "settings": {
+    "window": 30,
+    "stride": 10,
+    "epochs": 40,
+    "hidden": 64,
+    "layers": 2,
+    "dropout": 0.3,
+    "mirror_augmentation": true,
+    "weight_decay": 0.0001,
+    "class_weights": true,
+    "train_seconds": 51.9
+  }
+}

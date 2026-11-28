@@ -1,0 +1,198 @@
+{
+  "processed": [
+    {
+      "video": "waving/p1_01.mp4",
+      "frames": 553,
+      "detected": 553,
+      "detection_rate": 1.0
+    },
+    {
+      "video": "waving/p1_02.mp4",
+      "frames": 669,
+      "detected": 669,
+      "detection_rate": 1.0
+    },
+    {
+      "video": "waving/p1_03.mp4",
+      "frames": 507,
+      "detected": 507,
+      "detection_rate": 1.0
+    },
+    {
+      "video": "waving/p1_04.mp4",
+      "frames": 459,
+      "detected": 459,
+      "detection_rate": 1.0
+    },
+    {
+      "video": "waving/p1_05.mp4",
+      "frames": 544,
+      "detected": 544,
+      "detection_rate": 1.0
+    },
+    {
+      "video": "walking/p1_01.mp4",
+      "frames": 423,
+      "detected": 413,
+      "detection_rate": 0.976
+    },
+    {
+      "video": "walking/p1_02.mp4",
+      "frames": 627,
+      "detected": 571,
+      "detection_rate": 0.911
+    },
+    {
+      "video": "walking/p1_03.mp4",
+      "frames": 834,
+      "detected": 790,
+      "detection_rate": 0.947
+    },
+    {
+      "video": "walking/p1_04.mp4",
+      "frames": 636,
+      "detected": 448,
+      "detection_rate": 0.704
+    },
+    {
+      "video": "walking/p1_05.mp4",
+      "frames": 618,
+      "detected": 613,
+      "detection_rate": 0.992
+    },
+    {
+      "video": "clapping/p1_01.mp4",
+      "frames": 337,
+      "detected": 337,
+      "detection_rate": 1.0
+    },
+    {
+      "video": "clapping/p1_02.mp4",
+      "frames": 533,
+      "detected": 533,
+      "detection_rate": 1.0
+    },
+    {
+      "video": "clapping/p1_03.mp4",
+      "frames": 539,
+      "detected": 539,
+      "detection_rate": 1.0
+    },
+    {
+      "video": "clapping/p1_04.mp4",
+      "frames": 601,
+      "detected": 601,
+      "detection_rate": 1.0
+    },
+    {
+      "video": "clapping/p1_05.mp4",
+      "frames": 543,
+      "detected": 543,
+      "detection_rate": 1.0
+    },
+    {
+      "video": "punching_kicking/p1_01.mp4",
+      "frames": 459,
+      "detected": 459,
+      "detection_rate": 1.0
+    },
+    {
+      "video": "punching_kicking/p1_02.mp4",
+      "frames": 537,
+      "detected": 537,
+      "detection_rate": 1.0
+    },
+    {
+      "video": "punching_kicking/p1_03.mp4",
+      "frames": 508,
+      "detected": 508,
+      "detection_rate": 1.0
+    },
+    {
+      "video": "punching_kicking/p1_04.mp4",
+      "frames": 561,
+      "detected": 561,
+      "detection_rate": 1.0
+    },
+    {
+      "video": "punching_kicking/p1_05.mp4",
+      "frames": 487,
+      "detected": 487,
+      "detection_rate": 1.0
+    }
+  ],
+  "skipped": [
+    "data\\raw\\standing\\src0006_02.avi",
+    "data\\raw\\standing\\src0006_03.avi",
+    "data\\raw\\standing\\src0013_01.avi",
+    "data\\raw\\standing\\src0013_02.avi",
+    "data\\raw\\standing\\src0016_01.avi",
+    "data\\raw\\standing\\src0017_02.avi",
+    "data\\raw\\standing\\src0017_06.avi",
+    "data\\raw\\standing\\src0025_01.avi",
+    "data\\raw\\standing\\src0031_04.avi",
+    "data\\raw\\standing\\src0038_01.avi",
+    "data\\raw\\standing\\src0045_01.avi",
+    "data\\raw\\standing\\src0046_01.avi",
+    "data\\raw\\standing\\src0046_02.avi",
+    "data\\raw\\standing\\src0064_01.avi",
+    "data\\raw\\waving\\src0023_02.avi",
+    "data\\raw\\waving\\src0025_01.avi",
+    "data\\raw\\waving\\src0027_01.avi",
+    "data\\raw\\waving\\src0027_02.avi",
+    "data\\raw\\waving\\src0029_05.avi",
+    "data\\raw\\waving\\src0051_01.avi",
+    "data\\raw\\waving\\src0072_01.avi",
+    "data\\raw\\waving\\src0072_02.avi",
+    "data\\raw\\waving\\src0076_02.avi",
+    "data\\raw\\walking\\src0006_01.avi",
+    "data\\raw\\walking\\src0006_02.avi",
+    "data\\raw\\walking\\src0006_04.avi",
+    "data\\raw\\walking\\src0006_05.avi",
+    "data\\raw\\walking\\src0007_01.avi",
+    "data\\raw\\walking\\src0013_01.avi",
+    "data\\raw\\walking\\src0014_03.avi",
+    "data\\raw\\walking\\src0026_02.avi",
+    "data\\raw\\walking\\src0034_01.avi",
+    "data\\raw\\walking\\src0045_01.avi",
+    "data\\raw\\walking\\src0045_03.avi",
+    "data\\raw\\walking\\src0045_04.avi",
+    "data\\raw\\walking\\src0077_03.avi",
+    "data\\raw\\walking\\src0077_04.avi",
+    "data\\raw\\walking\\src0096_02.avi",
+    "data\\raw\\walking\\src0106_01.avi",
+    "data\\raw\\walking\\src0108_01.avi",
+    "data\\raw\\walking\\src0113_01.avi",
+    "data\\raw\\walking\\src0114_01.avi",
+    "data\\raw\\clapping\\src0117_02.avi",
+    "data\\raw\\clapping\\src0117_04.avi",
+    "data\\raw\\clapping\\src0121_01.avi",
+    "data\\raw\\clapping\\src0124_02.avi",
+    "data\\raw\\clapping\\src0124_08.avi",
+    "data\\raw\\clapping\\src0124_09.avi",
+    "data\\raw\\clapping\\src0124_10.avi",
+    "data\\raw\\clapping\\src0124_13.avi",
+    "data\\raw\\clapping\\src0132_01.avi",
+    "data\\raw\\clapping\\src0132_03.avi",
+    "data\\raw\\clapping\\src0133_03.avi",
+    "data\\raw\\clapping\\src0133_06.avi",
+    "data\\raw\\punching_kicking\\src0032_01.avi",
+    "data\\raw\\punching_kicking\\src0038_01.avi",
+    "data\\raw\\punching_kicking\\src0042_01.avi",
+    "data\\raw\\punching_kicking\\src0062_07.avi",
+    "data\\raw\\punching_kicking\\src0062_08.avi",
+    "data\\raw\\punching_kicking\\src0062_11.avi",
+    "data\\raw\\punching_kicking\\src0062_14.avi",
+    "data\\raw\\punching_kicking\\src0084_03.avi",
+    "data\\raw\\punching_kicking\\src0084_04.avi",
+    "data\\raw\\punching_kicking\\src0084_05.avi",
+    "data\\raw\\punching_kicking\\src0147_03.avi",
+    "data\\raw\\punching_kicking\\src0147_05.avi",
+    "data\\raw\\punching_kicking\\src0147_06.avi",
+    "data\\raw\\punching_kicking\\src0149_05.avi",
+    "data\\raw\\punching_kicking\\src0152_01.avi",
+    "data\\raw\\punching_kicking\\src0154_02.avi",
+    "data\\raw\\punching_kicking\\src0154_03.avi",
+    "data\\raw\\punching_kicking\\src0156_01.avi"
+  ]
+}
