@@ -47,7 +47,9 @@ def run():
         f"| {a} | {v['precision']:.2f} | {v['recall']:.2f} | {v['f1-score']:.2f} | {int(v['support'])} |"
         for a, v in l["per_class"].items())
     results_md = (
-        "Evaluated on held-out **test videos** that were never seen in training or model selection.\n\n"
+        "Evaluated on held-out **test videos** that were never seen in training or model selection. "
+        "This historical `train` run mirrors training windows before fitting both models; "
+        "the separate PoseShift ablation below reports its own no-augmentation condition.\n\n"
         "| Model | Test accuracy | Macro-F1 |\n|---|---|---|\n"
         f"| Baseline: logistic regression (flattened window) | {b['accuracy']:.1%} | {b['macro_f1']:.3f} |\n"
         f"| **LSTM** (2 layers, hidden {s['hidden']}, dropout {s['dropout']}) | "

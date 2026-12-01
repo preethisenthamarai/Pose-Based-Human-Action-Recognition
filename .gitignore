@@ -14,6 +14,7 @@ data/keypoints/*
 # Raw demo recordings (the small GIF in docs/ IS committed)
 outputs/*
 !outputs/.gitkeep
+/myvideo.mp4
 
 # OS / editor
 .DS_Store

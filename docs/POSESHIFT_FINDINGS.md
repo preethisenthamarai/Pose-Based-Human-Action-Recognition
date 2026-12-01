@@ -18,6 +18,9 @@ set is for reporting only.
 The existing LSTM scored 51.4% on public clips vs 88.6% on own clips (37.1-point
 gap). The validation-selected candidate is **LSTM /
 none** (validation macro-F1 0.553).
+On this single test split, the 1D-CNN outperformed the no-augmentation LSTM:
+CNN / rotation had the highest accuracy (69.4% vs. 65.8%), while CNN / flip had
+the highest macro-F1 (0.658 vs. 0.630).
 The best test-accuracy row is not automatically deployed: choosing by test
 results would leak the holdout. Full 15-row ablation and plots are in the README.
 Figures: [source confusion matrices](../results/pose_shift_confusion_by_source.png)
@@ -44,9 +47,11 @@ divided by all raw frames. 494 public raw videos were inspected.
 ## Limitations and CV bullet
 
 The own data is one person in one room; class support in the own test split is
-uneven (no own punching/kicking windows). Metrics are window-level and
-overlapping windows from a clip are correlated. Treat the own score as
-optimistic and small between-model differences cautiously.
+uneven (no own punching/kicking windows). Evaluation uses one held-out split
+of 70 videos; metrics are window-level
+and overlapping windows from a clip are correlated. No mean or standard
+deviation across seeds is reported. Treat the own score as optimistic and small
+between-model differences cautiously.
 
 > Built PoseShift, a cross-source action-recognition benchmark comparing
 > logistic regression, LSTM and 1D-CNN with controlled keypoint augmentations;

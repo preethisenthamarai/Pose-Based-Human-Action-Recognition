@@ -27,7 +27,7 @@ video ──► MediaPipe Pose ──► normalise ──► 30-frame windows �
 5. **Models.**
    - *Baseline:* standardise + logistic regression on the flattened `(30 x 99)` window.
    - *Main:* 2-layer LSTM (hidden size 64, dropout 0.3), Adam (lr 1e-3, weight decay 1e-4), class-weighted cross-entropy loss, up to 40 epochs with early stopping. The epoch with the best **validation** macro-F1 is kept; the test set is evaluated once at the end.
-6. **Augmentation.** Training windows are also mirrored left/right (flip x, swap left/right landmarks), and each batch gets small random scaling and keypoint jitter, so the model does not depend on camera mirroring, which hand waves, or exact joint positions.
+6. **Augmentation.** Training windows are mirrored left/right (flip x and swap left/right landmarks), and batches get small random scaling and keypoint jitter. This helps the model tolerate mirrored camera views, waving with either hand, and small changes in joint positions.
 
 ## Data
 
@@ -40,23 +40,28 @@ The code can also import UTD-MHAD (`python main.py prepare-utd`) and supports *s
 
 <!-- DATA:START -->
 - **Clips:** 457 total (standing: 101, waving: 90, walking: 86, clapping: 93, punching_kicking: 87)
-- **Sources:** 422 HMDB51, 0 UTD-MHAD, 35 own (1 people: p1)
-- **Split by video/source group:** train 322 / val 65 / test 70
-- **Windows:** train 2202 / val 510 / test 530
+- **Sources:** 422 clips from HMDB51, 0 from UTD-MHAD, 35 own recordings (1 people: p1)
+- **Split (by video / source video):** train 322 / val 65 / test 70 videos
+- **Windows (30 frames, stride 10):** train 2202 / val 510 / test 530
 <!-- DATA:END -->
 
-These counts describe the last successful analysis run. The current workspace
-contains only the 35 own keypoint arrays; the public HMDB51 raw videos remain
-available. Re-run `python main.py extract --force` before reproducing the table.
+These counts describe the last successful analysis run. Raw videos and
+keypoint arrays are local data and are not committed. Re-import the datasets
+and run `python main.py extract --force` if the required keypoint arrays are
+missing before reproducing the table.
 
 ## Baseline and LSTM results
 
-These results come from `python main.py train` and are evaluated on held-out
-videos. The model/augmentation ablations and source-specific error analysis
-below are generated separately by `python main.py analyze`.
+These historical results come from `python main.py train` and are evaluated on
+held-out videos. That pipeline mirrors training windows before fitting both
+models. The model/augmentation ablations below come from a separate
+`python main.py analyze` run; its `none` condition does not apply the ablation
+transformations. Therefore, the old logistic-regression result (37.7%) is not
+the no-augmentation baseline (42.3%); it matches the flip row (37.7%). The
+LSTM results also differ slightly between runs (66.8% vs. 65.8%).
 
 <!-- RESULTS:START -->
-Evaluated on held-out **test videos** that were never seen in training or model selection.
+Evaluated on held-out **test videos** that were never seen in training or model selection. This historical `train` run mirrors training windows before fitting both models; the separate PoseShift ablation below reports its own no-augmentation condition.
 
 | Model | Test accuracy | Macro-F1 |
 |---|---|---|
@@ -115,12 +120,20 @@ and the one-page findings report to `docs/POSESHIFT_FINDINGS.md`. The demo
 checkpoint is selected by validation macro-F1 and remains loadable by the
 existing real-time demo.
 
+On this single test split, the 1D-CNN outperformed the no-augmentation LSTM:
+CNN + rotation had the highest accuracy (69.4% vs. 65.8%), and CNN + flip had
+the highest macro-F1 (0.658 vs. 0.630). The LSTM remains the demo choice because
+it scored best on validation macro-F1; these test-set wins are reported, not
+used to select the model.
+
 <!-- POSESHIFT_RESULTS:START -->
 ### Results from the reproducible PoseShift run
 
 The split is by complete video/source group. Augmentation/model selection is
-based on validation macro-F1; these values are held-out test results. Per-source
-macro-F1 averages only classes with test support; unsupported classes are n/a.
+based on validation macro-F1; these values are held-out test results. This is
+one split of 70 videos, not a multi-seed estimate.
+Per-source macro-F1 averages only classes with test support; unsupported
+classes are n/a.
 Scores are window-level, and overlapping windows from one video are correlated.
 
 | Model | Augmentation | Overall accuracy | Overall macro-F1 | Public accuracy | Public macro-F1 | Own accuracy | Own macro-F1 |
@@ -209,9 +222,10 @@ new-person generalization estimate.
 - **HMDB51 characteristics.** Clips come from movies and web videos with varied quality and camera motion, and many show only the upper body (MediaPipe then has to guess the legs). The `stand` class mostly shows the *transition* of standing up rather than a held pose, so own recordings are added for static standing.
 - **Own data is one person in one room.** The test accuracy on own recordings is measured on held-out *takes*, but the same person, clothes and room appear in training, so it is an optimistic estimate. Accuracy on HMDB51 clips (many different people and scenes) is the more realistic figure, and it is lower.
 - **Demo.** The demo video was recorded separately from the training takes, but with the same person and room, so it shows the system working in a familiar setting rather than on new people.
-- **Similar poses.** Some actions look alike in a short window (standing vs. sitting, or walking vs. punching/kicking while stepping), so these are the likeliest to be confused. The confusion matrices above show what actually happened.
+- **Similar poses.** There are five trained actions; sitting is not one of them. In this test split, punching/kicking was often confused with clapping or standing, and waving with walking. The confusion matrices above show the observed errors.
 - **Fixed 1-second window.** The model needs ~30 frames before its first prediction, and very short actions are not handled.
-- **Closed set.** Only the four trained actions can be predicted; anything else is forced into one of them.
+- **Closed set.** Only the five trained actions can be predicted; anything else is forced into one of them.
+- **One test split.** The comparison uses one held-out split of 70 videos. Its 530 windows overlap within videos and are not 530 independent samples. No mean or standard deviation across seeds is reported, so small score differences should be treated as exploratory rather than conclusive.
 
 ## Future work
 
