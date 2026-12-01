@@ -1,0 +1,4994 @@
+{
+  "dataset": {
+    "videos_total": 457,
+    "videos_own": 35,
+    "videos_hmdb51": 422,
+    "videos_utd": 0,
+    "people": [
+      "p1"
+    ],
+    "videos_per_action": {
+      "standing": 101,
+      "waving": 90,
+      "walking": 86,
+      "clapping": 93,
+      "punching_kicking": 87
+    },
+    "videos_split": {
+      "train": 322,
+      "val": 65,
+      "test": 70
+    },
+    "windows_split": {
+      "train": 2202,
+      "val": 510,
+      "test": 530
+    },
+    "test_source_windows": {
+      "HMDB51": 311,
+      "own": 219
+    }
+  },
+  "evaluations": {
+    "logistic_regression": {
+      "none": {
+        "windows": 530,
+        "accuracy": 0.4226415094339623,
+        "macro_f1": 0.41786274650569133,
+        "per_class": {
+          "standing": {
+            "precision": 0.3711,
+            "recall": 0.4337,
+            "f1-score": 0.4,
+            "support": 83
+          },
+          "waving": {
+            "precision": 0.5818,
+            "recall": 0.4295,
+            "f1-score": 0.4942,
+            "support": 149
+          },
+          "walking": {
+            "precision": 0.5634,
+            "recall": 0.4348,
+            "f1-score": 0.4908,
+            "support": 92
+          },
+          "clapping": {
+            "precision": 0.5246,
+            "recall": 0.5,
+            "f1-score": 0.512,
+            "support": 128
+          },
+          "punching_kicking": {
+            "precision": 0.1538,
+            "recall": 0.2564,
+            "f1-score": 0.1923,
+            "support": 78
+          }
+        },
+        "confusion_matrix": [
+          [
+            36,
+            18,
+            5,
+            18,
+            6
+          ],
+          [
+            12,
+            64,
+            24,
+            8,
+            41
+          ],
+          [
+            21,
+            9,
+            40,
+            10,
+            12
+          ],
+          [
+            7,
+            6,
+            0,
+            64,
+            51
+          ],
+          [
+            21,
+            13,
+            2,
+            22,
+            20
+          ]
+        ],
+        "top_confusions": [
+          {
+            "true": "clapping",
+            "predicted": "punching_kicking",
+            "count": 51
+          },
+          {
+            "true": "waving",
+            "predicted": "punching_kicking",
+            "count": 41
+          },
+          {
+            "true": "waving",
+            "predicted": "walking",
+            "count": 24
+          },
+          {
+            "true": "punching_kicking",
+            "predicted": "clapping",
+            "count": 22
+          },
+          {
+            "true": "walking",
+            "predicted": "standing",
+            "count": 21
+          }
+        ],
+        "by_source": {
+          "public": {
+            "windows": 311,
+            "accuracy": 0.4565916398713826,
+            "macro_f1": 0.42743402879651277,
+            "per_class": {
+              "standing": {
+                "precision": 0.3382,
+                "recall": 0.4035,
+                "f1-score": 0.368,
+                "support": 57
+              },
+              "waving": {
+                "precision": 0.1731,
+                "recall": 0.1837,
+                "f1-score": 0.1782,
+                "support": 49
+              },
+              "walking": {
+                "precision": 0.5909,
+                "recall": 0.52,
+                "f1-score": 0.5532,
+                "support": 50
+              },
+              "clapping": {
+                "precision": 0.6154,
+                "recall": 0.8312,
+                "f1-score": 0.7072,
+                "support": 77
+              },
+              "punching_kicking": {
+                "precision": 0.4651,
+                "recall": 0.2564,
+                "f1-score": 0.3306,
+                "support": 78
+              }
+            },
+            "confusion_matrix": [
+              [
+                23,
+                18,
+                5,
+                5,
+                6
+              ],
+              [
+                10,
+                9,
+                11,
+                8,
+                11
+              ],
+              [
+                7,
+                6,
+                26,
+                5,
+                6
+              ],
+              [
+                7,
+                6,
+                0,
+                64,
+                0
+              ],
+              [
+                21,
+                13,
+                2,
+                22,
+                20
+              ]
+            ],
+            "top_confusions": [
+              {
+                "true": "punching_kicking",
+                "predicted": "clapping",
+                "count": 22
+              },
+              {
+                "true": "punching_kicking",
+                "predicted": "standing",
+                "count": 21
+              },
+              {
+                "true": "standing",
+                "predicted": "waving",
+                "count": 18
+              },
+              {
+                "true": "punching_kicking",
+                "predicted": "waving",
+                "count": 13
+              },
+              {
+                "true": "waving",
+                "predicted": "walking",
+                "count": 11
+              }
+            ]
+          },
+          "own": {
+            "windows": 219,
+            "accuracy": 0.3744292237442922,
+            "macro_f1": 0.39368172645552946,
+            "per_class": {
+              "standing": {
+                "precision": 0.4483,
+                "recall": 0.5,
+                "f1-score": 0.4727,
+                "support": 26
+              },
+              "waving": {
+                "precision": 0.9483,
+                "recall": 0.55,
+                "f1-score": 0.6962,
+                "support": 100
+              },
+              "walking": {
+                "precision": 0.5185,
+                "recall": 0.3333,
+                "f1-score": 0.4058,
+                "support": 42
+              },
+              "clapping": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 51
+              },
+              "punching_kicking": {
+                "precision": null,
+                "recall": null,
+                "f1-score": null,
+                "support": 0
+              }
+            },
+            "confusion_matrix": [
+              [
+                13,
+                0,
+                0,
+                13,
+                0
+              ],
+              [
+                2,
+                55,
+                13,
+                0,
+                30
+              ],
+              [
+                14,
+                3,
+                14,
+                5,
+                6
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                51
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "top_confusions": [
+              {
+                "true": "clapping",
+                "predicted": "punching_kicking",
+                "count": 51
+              },
+              {
+                "true": "waving",
+                "predicted": "punching_kicking",
+                "count": 30
+              },
+              {
+                "true": "walking",
+                "predicted": "standing",
+                "count": 14
+              },
+              {
+                "true": "standing",
+                "predicted": "clapping",
+                "count": 13
+              },
+              {
+                "true": "waving",
+                "predicted": "walking",
+                "count": 13
+              }
+            ]
+          }
+        },
+        "validation_macro_f1": 0.486169148028634,
+        "train_windows": 2202
+      },
+      "flip": {
+        "windows": 530,
+        "accuracy": 0.37735849056603776,
+        "macro_f1": 0.3657036504643843,
+        "per_class": {
+          "standing": {
+            "precision": 0.3191,
+            "recall": 0.3614,
+            "f1-score": 0.339,
+            "support": 83
+          },
+          "waving": {
+            "precision": 0.5,
+            "recall": 0.4094,
+            "f1-score": 0.4502,
+            "support": 149
+          },
+          "walking": {
+            "precision": 0.4722,
+            "recall": 0.3696,
+            "f1-score": 0.4146,
+            "support": 92
+          },
+          "clapping": {
+            "precision": 0.5,
+            "recall": 0.4844,
+            "f1-score": 0.4921,
+            "support": 128
+          },
+          "punching_kicking": {
+            "precision": 0.1102,
+            "recall": 0.1667,
+            "f1-score": 0.1327,
+            "support": 78
+          }
+        },
+        "confusion_matrix": [
+          [
+            30,
+            21,
+            10,
+            20,
+            2
+          ],
+          [
+            13,
+            61,
+            26,
+            7,
+            42
+          ],
+          [
+            28,
+            11,
+            34,
+            10,
+            9
+          ],
+          [
+            6,
+            8,
+            0,
+            62,
+            52
+          ],
+          [
+            17,
+            21,
+            2,
+            25,
+            13
+          ]
+        ],
+        "top_confusions": [
+          {
+            "true": "clapping",
+            "predicted": "punching_kicking",
+            "count": 52
+          },
+          {
+            "true": "waving",
+            "predicted": "punching_kicking",
+            "count": 42
+          },
+          {
+            "true": "walking",
+            "predicted": "standing",
+            "count": 28
+          },
+          {
+            "true": "waving",
+            "predicted": "walking",
+            "count": 26
+          },
+          {
+            "true": "punching_kicking",
+            "predicted": "clapping",
+            "count": 25
+          }
+        ],
+        "by_source": {
+          "public": {
+            "windows": 311,
+            "accuracy": 0.3987138263665595,
+            "macro_f1": 0.3673781709188748,
+            "per_class": {
+              "standing": {
+                "precision": 0.2881,
+                "recall": 0.2982,
+                "f1-score": 0.2931,
+                "support": 57
+              },
+              "waving": {
+                "precision": 0.1194,
+                "recall": 0.1633,
+                "f1-score": 0.1379,
+                "support": 49
+              },
+              "walking": {
+                "precision": 0.5106,
+                "recall": 0.48,
+                "f1-score": 0.4948,
+                "support": 50
+              },
+              "clapping": {
+                "precision": 0.5741,
+                "recall": 0.8052,
+                "f1-score": 0.6703,
+                "support": 77
+              },
+              "punching_kicking": {
+                "precision": 0.4333,
+                "recall": 0.1667,
+                "f1-score": 0.2407,
+                "support": 78
+              }
+            },
+            "confusion_matrix": [
+              [
+                17,
+                21,
+                10,
+                7,
+                2
+              ],
+              [
+                13,
+                8,
+                11,
+                7,
+                10
+              ],
+              [
+                6,
+                9,
+                24,
+                7,
+                4
+              ],
+              [
+                6,
+                8,
+                0,
+                62,
+                1
+              ],
+              [
+                17,
+                21,
+                2,
+                25,
+                13
+              ]
+            ],
+            "top_confusions": [
+              {
+                "true": "punching_kicking",
+                "predicted": "clapping",
+                "count": 25
+              },
+              {
+                "true": "standing",
+                "predicted": "waving",
+                "count": 21
+              },
+              {
+                "true": "punching_kicking",
+                "predicted": "waving",
+                "count": 21
+              },
+              {
+                "true": "punching_kicking",
+                "predicted": "standing",
+                "count": 17
+              },
+              {
+                "true": "waving",
+                "predicted": "standing",
+                "count": 13
+              }
+            ]
+          },
+          "own": {
+            "windows": 219,
+            "accuracy": 0.3470319634703196,
+            "macro_f1": 0.352151984656306,
+            "per_class": {
+              "standing": {
+                "precision": 0.3714,
+                "recall": 0.5,
+                "f1-score": 0.4262,
+                "support": 26
+              },
+              "waving": {
+                "precision": 0.9636,
+                "recall": 0.53,
+                "f1-score": 0.6839,
+                "support": 100
+              },
+              "walking": {
+                "precision": 0.4,
+                "recall": 0.2381,
+                "f1-score": 0.2985,
+                "support": 42
+              },
+              "clapping": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 51
+              },
+              "punching_kicking": {
+                "precision": null,
+                "recall": null,
+                "f1-score": null,
+                "support": 0
+              }
+            },
+            "confusion_matrix": [
+              [
+                13,
+                0,
+                0,
+                13,
+                0
+              ],
+              [
+                0,
+                53,
+                15,
+                0,
+                32
+              ],
+              [
+                22,
+                2,
+                10,
+                3,
+                5
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                51
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "top_confusions": [
+              {
+                "true": "clapping",
+                "predicted": "punching_kicking",
+                "count": 51
+              },
+              {
+                "true": "waving",
+                "predicted": "punching_kicking",
+                "count": 32
+              },
+              {
+                "true": "walking",
+                "predicted": "standing",
+                "count": 22
+              },
+              {
+                "true": "waving",
+                "predicted": "walking",
+                "count": 15
+              },
+              {
+                "true": "standing",
+                "predicted": "clapping",
+                "count": 13
+              }
+            ]
+          }
+        },
+        "validation_macro_f1": 0.49466903996991796,
+        "train_windows": 4404
+      },
+      "rotation": {
+        "windows": 530,
+        "accuracy": 0.4207547169811321,
+        "macro_f1": 0.41281467473709743,
+        "per_class": {
+          "standing": {
+            "precision": 0.33,
+            "recall": 0.3976,
+            "f1-score": 0.3607,
+            "support": 83
+          },
+          "waving": {
+            "precision": 0.6296,
+            "recall": 0.4564,
+            "f1-score": 0.5292,
+            "support": 149
+          },
+          "walking": {
+            "precision": 0.5714,
+            "recall": 0.4348,
+            "f1-score": 0.4938,
+            "support": 92
+          },
+          "clapping": {
+            "precision": 0.5079,
+            "recall": 0.5,
+            "f1-score": 0.5039,
+            "support": 128
+          },
+          "punching_kicking": {
+            "precision": 0.1429,
+            "recall": 0.2308,
+            "f1-score": 0.1765,
+            "support": 78
+          }
+        },
+        "confusion_matrix": [
+          [
+            33,
+            15,
+            8,
+            21,
+            6
+          ],
+          [
+            14,
+            68,
+            20,
+            8,
+            39
+          ],
+          [
+            27,
+            7,
+            40,
+            9,
+            9
+          ],
+          [
+            5,
+            5,
+            0,
+            64,
+            54
+          ],
+          [
+            21,
+            13,
+            2,
+            24,
+            18
+          ]
+        ],
+        "top_confusions": [
+          {
+            "true": "clapping",
+            "predicted": "punching_kicking",
+            "count": 54
+          },
+          {
+            "true": "waving",
+            "predicted": "punching_kicking",
+            "count": 39
+          },
+          {
+            "true": "walking",
+            "predicted": "standing",
+            "count": 27
+          },
+          {
+            "true": "punching_kicking",
+            "predicted": "clapping",
+            "count": 24
+          },
+          {
+            "true": "standing",
+            "predicted": "clapping",
+            "count": 21
+          }
+        ],
+        "by_source": {
+          "public": {
+            "windows": 311,
+            "accuracy": 0.4340836012861736,
+            "macro_f1": 0.40095402456278484,
+            "per_class": {
+              "standing": {
+                "precision": 0.2899,
+                "recall": 0.3509,
+                "f1-score": 0.3175,
+                "support": 57
+              },
+              "waving": {
+                "precision": 0.1739,
+                "recall": 0.1633,
+                "f1-score": 0.1684,
+                "support": 49
+              },
+              "walking": {
+                "precision": 0.5682,
+                "recall": 0.5,
+                "f1-score": 0.5319,
+                "support": 50
+              },
+              "clapping": {
+                "precision": 0.5926,
+                "recall": 0.8312,
+                "f1-score": 0.6919,
+                "support": 77
+              },
+              "punching_kicking": {
+                "precision": 0.4091,
+                "recall": 0.2308,
+                "f1-score": 0.2951,
+                "support": 78
+              }
+            },
+            "confusion_matrix": [
+              [
+                20,
+                15,
+                8,
+                8,
+                6
+              ],
+              [
+                13,
+                8,
+                9,
+                8,
+                11
+              ],
+              [
+                10,
+                5,
+                25,
+                4,
+                6
+              ],
+              [
+                5,
+                5,
+                0,
+                64,
+                3
+              ],
+              [
+                21,
+                13,
+                2,
+                24,
+                18
+              ]
+            ],
+            "top_confusions": [
+              {
+                "true": "punching_kicking",
+                "predicted": "clapping",
+                "count": 24
+              },
+              {
+                "true": "punching_kicking",
+                "predicted": "standing",
+                "count": 21
+              },
+              {
+                "true": "standing",
+                "predicted": "waving",
+                "count": 15
+              },
+              {
+                "true": "waving",
+                "predicted": "standing",
+                "count": 13
+              },
+              {
+                "true": "punching_kicking",
+                "predicted": "waving",
+                "count": 13
+              }
+            ]
+          },
+          "own": {
+            "windows": 219,
+            "accuracy": 0.4018264840182648,
+            "macro_f1": 0.4095143905515422,
+            "per_class": {
+              "standing": {
+                "precision": 0.4194,
+                "recall": 0.5,
+                "f1-score": 0.4561,
+                "support": 26
+              },
+              "waving": {
+                "precision": 0.9677,
+                "recall": 0.6,
+                "f1-score": 0.7407,
+                "support": 100
+              },
+              "walking": {
+                "precision": 0.5769,
+                "recall": 0.3571,
+                "f1-score": 0.4412,
+                "support": 42
+              },
+              "clapping": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 51
+              },
+              "punching_kicking": {
+                "precision": null,
+                "recall": null,
+                "f1-score": null,
+                "support": 0
+              }
+            },
+            "confusion_matrix": [
+              [
+                13,
+                0,
+                0,
+                13,
+                0
+              ],
+              [
+                1,
+                60,
+                11,
+                0,
+                28
+              ],
+              [
+                17,
+                2,
+                15,
+                5,
+                3
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                51
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "top_confusions": [
+              {
+                "true": "clapping",
+                "predicted": "punching_kicking",
+                "count": 51
+              },
+              {
+                "true": "waving",
+                "predicted": "punching_kicking",
+                "count": 28
+              },
+              {
+                "true": "walking",
+                "predicted": "standing",
+                "count": 17
+              },
+              {
+                "true": "standing",
+                "predicted": "clapping",
+                "count": 13
+              },
+              {
+                "true": "waving",
+                "predicted": "walking",
+                "count": 11
+              }
+            ]
+          }
+        },
+        "validation_macro_f1": 0.48011419492576907,
+        "train_windows": 4404
+      },
+      "scaling": {
+        "windows": 530,
+        "accuracy": 0.41132075471698115,
+        "macro_f1": 0.40547076230855766,
+        "per_class": {
+          "standing": {
+            "precision": 0.3402,
+            "recall": 0.3976,
+            "f1-score": 0.3667,
+            "support": 83
+          },
+          "waving": {
+            "precision": 0.5905,
+            "recall": 0.4161,
+            "f1-score": 0.4882,
+            "support": 149
+          },
+          "walking": {
+            "precision": 0.5263,
+            "recall": 0.4348,
+            "f1-score": 0.4762,
+            "support": 92
+          },
+          "clapping": {
+            "precision": 0.5164,
+            "recall": 0.4922,
+            "f1-score": 0.504,
+            "support": 128
+          },
+          "punching_kicking": {
+            "precision": 0.1538,
+            "recall": 0.2564,
+            "f1-score": 0.1923,
+            "support": 78
+          }
+        },
+        "confusion_matrix": [
+          [
+            33,
+            16,
+            10,
+            18,
+            6
+          ],
+          [
+            14,
+            62,
+            24,
+            8,
+            41
+          ],
+          [
+            21,
+            9,
+            40,
+            11,
+            11
+          ],
+          [
+            8,
+            5,
+            0,
+            63,
+            52
+          ],
+          [
+            21,
+            13,
+            2,
+            22,
+            20
+          ]
+        ],
+        "top_confusions": [
+          {
+            "true": "clapping",
+            "predicted": "punching_kicking",
+            "count": 52
+          },
+          {
+            "true": "waving",
+            "predicted": "punching_kicking",
+            "count": 41
+          },
+          {
+            "true": "waving",
+            "predicted": "walking",
+            "count": 24
+          },
+          {
+            "true": "punching_kicking",
+            "predicted": "clapping",
+            "count": 22
+          },
+          {
+            "true": "walking",
+            "predicted": "standing",
+            "count": 21
+          }
+        ],
+        "by_source": {
+          "public": {
+            "windows": 311,
+            "accuracy": 0.4405144694533762,
+            "macro_f1": 0.40813009529621586,
+            "per_class": {
+              "standing": {
+                "precision": 0.2985,
+                "recall": 0.3509,
+                "f1-score": 0.3226,
+                "support": 57
+              },
+              "waving": {
+                "precision": 0.1667,
+                "recall": 0.1633,
+                "f1-score": 0.1649,
+                "support": 49
+              },
+              "walking": {
+                "precision": 0.5306,
+                "recall": 0.52,
+                "f1-score": 0.5253,
+                "support": 50
+              },
+              "clapping": {
+                "precision": 0.6117,
+                "recall": 0.8182,
+                "f1-score": 0.7,
+                "support": 77
+              },
+              "punching_kicking": {
+                "precision": 0.4545,
+                "recall": 0.2564,
+                "f1-score": 0.3279,
+                "support": 78
+              }
+            },
+            "confusion_matrix": [
+              [
+                20,
+                16,
+                10,
+                5,
+                6
+              ],
+              [
+                11,
+                8,
+                11,
+                8,
+                11
+              ],
+              [
+                7,
+                6,
+                26,
+                5,
+                6
+              ],
+              [
+                8,
+                5,
+                0,
+                63,
+                1
+              ],
+              [
+                21,
+                13,
+                2,
+                22,
+                20
+              ]
+            ],
+            "top_confusions": [
+              {
+                "true": "punching_kicking",
+                "predicted": "clapping",
+                "count": 22
+              },
+              {
+                "true": "punching_kicking",
+                "predicted": "standing",
+                "count": 21
+              },
+              {
+                "true": "standing",
+                "predicted": "waving",
+                "count": 16
+              },
+              {
+                "true": "punching_kicking",
+                "predicted": "waving",
+                "count": 13
+              },
+              {
+                "true": "waving",
+                "predicted": "standing",
+                "count": 11
+              }
+            ]
+          },
+          "own": {
+            "windows": 219,
+            "accuracy": 0.3698630136986301,
+            "macro_f1": 0.38949522622674104,
+            "per_class": {
+              "standing": {
+                "precision": 0.4333,
+                "recall": 0.5,
+                "f1-score": 0.4643,
+                "support": 26
+              },
+              "waving": {
+                "precision": 0.9474,
+                "recall": 0.54,
+                "f1-score": 0.6879,
+                "support": 100
+              },
+              "walking": {
+                "precision": 0.5185,
+                "recall": 0.3333,
+                "f1-score": 0.4058,
+                "support": 42
+              },
+              "clapping": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 51
+              },
+              "punching_kicking": {
+                "precision": null,
+                "recall": null,
+                "f1-score": null,
+                "support": 0
+              }
+            },
+            "confusion_matrix": [
+              [
+                13,
+                0,
+                0,
+                13,
+                0
+              ],
+              [
+                3,
+                54,
+                13,
+                0,
+                30
+              ],
+              [
+                14,
+                3,
+                14,
+                6,
+                5
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                51
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "top_confusions": [
+              {
+                "true": "clapping",
+                "predicted": "punching_kicking",
+                "count": 51
+              },
+              {
+                "true": "waving",
+                "predicted": "punching_kicking",
+                "count": 30
+              },
+              {
+                "true": "walking",
+                "predicted": "standing",
+                "count": 14
+              },
+              {
+                "true": "standing",
+                "predicted": "clapping",
+                "count": 13
+              },
+              {
+                "true": "waving",
+                "predicted": "walking",
+                "count": 13
+              }
+            ]
+          }
+        },
+        "validation_macro_f1": 0.4885506221114563,
+        "train_windows": 4404
+      },
+      "noise": {
+        "windows": 530,
+        "accuracy": 0.4226415094339623,
+        "macro_f1": 0.41663016484284937,
+        "per_class": {
+          "standing": {
+            "precision": 0.3636,
+            "recall": 0.4337,
+            "f1-score": 0.3956,
+            "support": 83
+          },
+          "waving": {
+            "precision": 0.619,
+            "recall": 0.4362,
+            "f1-score": 0.5118,
+            "support": 149
+          },
+          "walking": {
+            "precision": 0.5467,
+            "recall": 0.4457,
+            "f1-score": 0.491,
+            "support": 92
+          },
+          "clapping": {
+            "precision": 0.5203,
+            "recall": 0.5,
+            "f1-score": 0.51,
+            "support": 128
+          },
+          "punching_kicking": {
+            "precision": 0.1406,
+            "recall": 0.2308,
+            "f1-score": 0.1748,
+            "support": 78
+          }
+        },
+        "confusion_matrix": [
+          [
+            36,
+            15,
+            7,
+            19,
+            6
+          ],
+          [
+            13,
+            65,
+            23,
+            8,
+            40
+          ],
+          [
+            22,
+            8,
+            41,
+            9,
+            12
+          ],
+          [
+            8,
+            4,
+            0,
+            64,
+            52
+          ],
+          [
+            20,
+            13,
+            4,
+            23,
+            18
+          ]
+        ],
+        "top_confusions": [
+          {
+            "true": "clapping",
+            "predicted": "punching_kicking",
+            "count": 52
+          },
+          {
+            "true": "waving",
+            "predicted": "punching_kicking",
+            "count": 40
+          },
+          {
+            "true": "waving",
+            "predicted": "walking",
+            "count": 23
+          },
+          {
+            "true": "punching_kicking",
+            "predicted": "clapping",
+            "count": 23
+          },
+          {
+            "true": "walking",
+            "predicted": "standing",
+            "count": 22
+          }
+        ],
+        "by_source": {
+          "public": {
+            "windows": 311,
+            "accuracy": 0.4533762057877814,
+            "macro_f1": 0.4212798260287721,
+            "per_class": {
+              "standing": {
+                "precision": 0.3382,
+                "recall": 0.4035,
+                "f1-score": 0.368,
+                "support": 57
+              },
+              "waving": {
+                "precision": 0.2128,
+                "recall": 0.2041,
+                "f1-score": 0.2083,
+                "support": 49
+              },
+              "walking": {
+                "precision": 0.5417,
+                "recall": 0.52,
+                "f1-score": 0.5306,
+                "support": 50
+              },
+              "clapping": {
+                "precision": 0.6038,
+                "recall": 0.8312,
+                "f1-score": 0.6995,
+                "support": 77
+              },
+              "punching_kicking": {
+                "precision": 0.4286,
+                "recall": 0.2308,
+                "f1-score": 0.3,
+                "support": 78
+              }
+            },
+            "confusion_matrix": [
+              [
+                23,
+                15,
+                7,
+                6,
+                6
+              ],
+              [
+                9,
+                10,
+                11,
+                8,
+                11
+              ],
+              [
+                8,
+                5,
+                26,
+                5,
+                6
+              ],
+              [
+                8,
+                4,
+                0,
+                64,
+                1
+              ],
+              [
+                20,
+                13,
+                4,
+                23,
+                18
+              ]
+            ],
+            "top_confusions": [
+              {
+                "true": "punching_kicking",
+                "predicted": "clapping",
+                "count": 23
+              },
+              {
+                "true": "punching_kicking",
+                "predicted": "standing",
+                "count": 20
+              },
+              {
+                "true": "standing",
+                "predicted": "waving",
+                "count": 15
+              },
+              {
+                "true": "punching_kicking",
+                "predicted": "waving",
+                "count": 13
+              },
+              {
+                "true": "waving",
+                "predicted": "walking",
+                "count": 11
+              }
+            ]
+          },
+          "own": {
+            "windows": 219,
+            "accuracy": 0.3789954337899543,
+            "macro_f1": 0.3967813728046037,
+            "per_class": {
+              "standing": {
+                "precision": 0.4194,
+                "recall": 0.5,
+                "f1-score": 0.4561,
+                "support": 26
+              },
+              "waving": {
+                "precision": 0.9483,
+                "recall": 0.55,
+                "f1-score": 0.6962,
+                "support": 100
+              },
+              "walking": {
+                "precision": 0.5556,
+                "recall": 0.3571,
+                "f1-score": 0.4348,
+                "support": 42
+              },
+              "clapping": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 51
+              },
+              "punching_kicking": {
+                "precision": null,
+                "recall": null,
+                "f1-score": null,
+                "support": 0
+              }
+            },
+            "confusion_matrix": [
+              [
+                13,
+                0,
+                0,
+                13,
+                0
+              ],
+              [
+                4,
+                55,
+                12,
+                0,
+                29
+              ],
+              [
+                14,
+                3,
+                15,
+                4,
+                6
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                51
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "top_confusions": [
+              {
+                "true": "clapping",
+                "predicted": "punching_kicking",
+                "count": 51
+              },
+              {
+                "true": "waving",
+                "predicted": "punching_kicking",
+                "count": 29
+              },
+              {
+                "true": "walking",
+                "predicted": "standing",
+                "count": 14
+              },
+              {
+                "true": "standing",
+                "predicted": "clapping",
+                "count": 13
+              },
+              {
+                "true": "waving",
+                "predicted": "walking",
+                "count": 12
+              }
+            ]
+          }
+        },
+        "validation_macro_f1": 0.4973638985110177,
+        "train_windows": 4404
+      }
+    },
+    "lstm": {
+      "none": {
+        "windows": 530,
+        "accuracy": 0.6584905660377358,
+        "macro_f1": 0.6303810907908798,
+        "per_class": {
+          "standing": {
+            "precision": 0.4458,
+            "recall": 0.4458,
+            "f1-score": 0.4458,
+            "support": 83
+          },
+          "waving": {
+            "precision": 0.822,
+            "recall": 0.651,
+            "f1-score": 0.7266,
+            "support": 149
+          },
+          "walking": {
+            "precision": 0.7083,
+            "recall": 0.5543,
+            "f1-score": 0.622,
+            "support": 92
+          },
+          "clapping": {
+            "precision": 0.7325,
+            "recall": 0.8984,
+            "f1-score": 0.807,
+            "support": 128
+          },
+          "punching_kicking": {
+            "precision": 0.49,
+            "recall": 0.6282,
+            "f1-score": 0.5506,
+            "support": 78
+          }
+        },
+        "confusion_matrix": [
+          [
+            37,
+            3,
+            3,
+            23,
+            17
+          ],
+          [
+            12,
+            97,
+            16,
+            8,
+            16
+          ],
+          [
+            16,
+            13,
+            51,
+            0,
+            12
+          ],
+          [
+            2,
+            5,
+            0,
+            115,
+            6
+          ],
+          [
+            16,
+            0,
+            2,
+            11,
+            49
+          ]
+        ],
+        "top_confusions": [
+          {
+            "true": "standing",
+            "predicted": "clapping",
+            "count": 23
+          },
+          {
+            "true": "standing",
+            "predicted": "punching_kicking",
+            "count": 17
+          },
+          {
+            "true": "waving",
+            "predicted": "walking",
+            "count": 16
+          },
+          {
+            "true": "waving",
+            "predicted": "punching_kicking",
+            "count": 16
+          },
+          {
+            "true": "walking",
+            "predicted": "standing",
+            "count": 16
+          }
+        ],
+        "by_source": {
+          "public": {
+            "windows": 311,
+            "accuracy": 0.5401929260450161,
+            "macro_f1": 0.48859998898664936,
+            "per_class": {
+              "standing": {
+                "precision": 0.4138,
+                "recall": 0.4211,
+                "f1-score": 0.4174,
+                "support": 57
+              },
+              "waving": {
+                "precision": 0.2222,
+                "recall": 0.1224,
+                "f1-score": 0.1579,
+                "support": 49
+              },
+              "walking": {
+                "precision": 0.5435,
+                "recall": 0.5,
+                "f1-score": 0.5208,
+                "support": 50
+              },
+              "clapping": {
+                "precision": 0.6882,
+                "recall": 0.8312,
+                "f1-score": 0.7529,
+                "support": 77
+              },
+              "punching_kicking": {
+                "precision": 0.5632,
+                "recall": 0.6282,
+                "f1-score": 0.5939,
+                "support": 78
+              }
+            },
+            "confusion_matrix": [
+              [
+                24,
+                3,
+                3,
+                10,
+                17
+              ],
+              [
+                12,
+                6,
+                16,
+                8,
+                7
+              ],
+              [
+                4,
+                13,
+                25,
+                0,
+                8
+              ],
+              [
+                2,
+                5,
+                0,
+                64,
+                6
+              ],
+              [
+                16,
+                0,
+                2,
+                11,
+                49
+              ]
+            ],
+            "top_confusions": [
+              {
+                "true": "standing",
+                "predicted": "punching_kicking",
+                "count": 17
+              },
+              {
+                "true": "waving",
+                "predicted": "walking",
+                "count": 16
+              },
+              {
+                "true": "punching_kicking",
+                "predicted": "standing",
+                "count": 16
+              },
+              {
+                "true": "walking",
+                "predicted": "waving",
+                "count": 13
+              },
+              {
+                "true": "waving",
+                "predicted": "standing",
+                "count": 12
+              }
+            ]
+          },
+          "own": {
+            "windows": 219,
+            "accuracy": 0.8264840182648402,
+            "macro_f1": 0.778586476703133,
+            "per_class": {
+              "standing": {
+                "precision": 0.52,
+                "recall": 0.5,
+                "f1-score": 0.5098,
+                "support": 26
+              },
+              "waving": {
+                "precision": 1.0,
+                "recall": 0.91,
+                "f1-score": 0.9529,
+                "support": 100
+              },
+              "walking": {
+                "precision": 1.0,
+                "recall": 0.619,
+                "f1-score": 0.7647,
+                "support": 42
+              },
+              "clapping": {
+                "precision": 0.7969,
+                "recall": 1.0,
+                "f1-score": 0.887,
+                "support": 51
+              },
+              "punching_kicking": {
+                "precision": null,
+                "recall": null,
+                "f1-score": null,
+                "support": 0
+              }
+            },
+            "confusion_matrix": [
+              [
+                13,
+                0,
+                0,
+                13,
+                0
+              ],
+              [
+                0,
+                91,
+                0,
+                0,
+                9
+              ],
+              [
+                12,
+                0,
+                26,
+                0,
+                4
+              ],
+              [
+                0,
+                0,
+                0,
+                51,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "top_confusions": [
+              {
+                "true": "standing",
+                "predicted": "clapping",
+                "count": 13
+              },
+              {
+                "true": "walking",
+                "predicted": "standing",
+                "count": 12
+              },
+              {
+                "true": "waving",
+                "predicted": "punching_kicking",
+                "count": 9
+              },
+              {
+                "true": "walking",
+                "predicted": "punching_kicking",
+                "count": 4
+              }
+            ]
+          }
+        },
+        "validation_macro_f1": 0.5530804504137838,
+        "train_windows": 2202
+      },
+      "flip": {
+        "windows": 530,
+        "accuracy": 0.6773584905660377,
+        "macro_f1": 0.6351431525359015,
+        "per_class": {
+          "standing": {
+            "precision": 0.6905,
+            "recall": 0.6988,
+            "f1-score": 0.6946,
+            "support": 83
+          },
+          "waving": {
+            "precision": 0.8425,
+            "recall": 0.7181,
+            "f1-score": 0.7754,
+            "support": 149
+          },
+          "walking": {
+            "precision": 0.6585,
+            "recall": 0.587,
+            "f1-score": 0.6207,
+            "support": 92
+          },
+          "clapping": {
+            "precision": 0.6761,
+            "recall": 0.9297,
+            "f1-score": 0.7829,
+            "support": 128
+          },
+          "punching_kicking": {
+            "precision": 0.3443,
+            "recall": 0.2692,
+            "f1-score": 0.3022,
+            "support": 78
+          }
+        },
+        "confusion_matrix": [
+          [
+            58,
+            5,
+            3,
+            9,
+            8
+          ],
+          [
+            5,
+            107,
+            21,
+            8,
+            8
+          ],
+          [
+            8,
+            10,
+            54,
+            2,
+            18
+          ],
+          [
+            1,
+            2,
+            0,
+            119,
+            6
+          ],
+          [
+            12,
+            3,
+            4,
+            38,
+            21
+          ]
+        ],
+        "top_confusions": [
+          {
+            "true": "punching_kicking",
+            "predicted": "clapping",
+            "count": 38
+          },
+          {
+            "true": "waving",
+            "predicted": "walking",
+            "count": 21
+          },
+          {
+            "true": "walking",
+            "predicted": "punching_kicking",
+            "count": 18
+          },
+          {
+            "true": "punching_kicking",
+            "predicted": "standing",
+            "count": 12
+          },
+          {
+            "true": "walking",
+            "predicted": "waving",
+            "count": 10
+          }
+        ],
+        "by_source": {
+          "public": {
+            "windows": 311,
+            "accuracy": 0.5080385852090032,
+            "macro_f1": 0.4657564638926579,
+            "per_class": {
+              "standing": {
+                "precision": 0.6038,
+                "recall": 0.5614,
+                "f1-score": 0.5818,
+                "support": 57
+              },
+              "waving": {
+                "precision": 0.2692,
+                "recall": 0.1429,
+                "f1-score": 0.1867,
+                "support": 49
+              },
+              "walking": {
+                "precision": 0.5172,
+                "recall": 0.6,
+                "f1-score": 0.5556,
+                "support": 50
+              },
+              "clapping": {
+                "precision": 0.5484,
+                "recall": 0.8831,
+                "f1-score": 0.6766,
+                "support": 77
+              },
+              "punching_kicking": {
+                "precision": 0.42,
+                "recall": 0.2692,
+                "f1-score": 0.3281,
+                "support": 78
+              }
+            },
+            "confusion_matrix": [
+              [
+                32,
+                5,
+                3,
+                9,
+                8
+              ],
+              [
+                5,
+                7,
+                21,
+                8,
+                8
+              ],
+              [
+                3,
+                9,
+                30,
+                1,
+                7
+              ],
+              [
+                1,
+                2,
+                0,
+                68,
+                6
+              ],
+              [
+                12,
+                3,
+                4,
+                38,
+                21
+              ]
+            ],
+            "top_confusions": [
+              {
+                "true": "punching_kicking",
+                "predicted": "clapping",
+                "count": 38
+              },
+              {
+                "true": "waving",
+                "predicted": "walking",
+                "count": 21
+              },
+              {
+                "true": "punching_kicking",
+                "predicted": "standing",
+                "count": 12
+              },
+              {
+                "true": "standing",
+                "predicted": "clapping",
+                "count": 9
+              },
+              {
+                "true": "walking",
+                "predicted": "waving",
+                "count": 9
+              }
+            ]
+          },
+          "own": {
+            "windows": 219,
+            "accuracy": 0.9178082191780822,
+            "macro_f1": 0.9062173916962316,
+            "per_class": {
+              "standing": {
+                "precision": 0.8387,
+                "recall": 1.0,
+                "f1-score": 0.9123,
+                "support": 26
+              },
+              "waving": {
+                "precision": 0.9901,
+                "recall": 1.0,
+                "f1-score": 0.995,
+                "support": 100
+              },
+              "walking": {
+                "precision": 1.0,
+                "recall": 0.5714,
+                "f1-score": 0.7273,
+                "support": 42
+              },
+              "clapping": {
+                "precision": 0.9808,
+                "recall": 1.0,
+                "f1-score": 0.9903,
+                "support": 51
+              },
+              "punching_kicking": {
+                "precision": null,
+                "recall": null,
+                "f1-score": null,
+                "support": 0
+              }
+            },
+            "confusion_matrix": [
+              [
+                26,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                100,
+                0,
+                0,
+                0
+              ],
+              [
+                5,
+                1,
+                24,
+                1,
+                11
+              ],
+              [
+                0,
+                0,
+                0,
+                51,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "top_confusions": [
+              {
+                "true": "walking",
+                "predicted": "punching_kicking",
+                "count": 11
+              },
+              {
+                "true": "walking",
+                "predicted": "standing",
+                "count": 5
+              },
+              {
+                "true": "walking",
+                "predicted": "waving",
+                "count": 1
+              },
+              {
+                "true": "walking",
+                "predicted": "clapping",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "validation_macro_f1": 0.5372917081594785,
+        "train_windows": 4404
+      },
+      "rotation": {
+        "windows": 530,
+        "accuracy": 0.6094339622641509,
+        "macro_f1": 0.5744536346177622,
+        "per_class": {
+          "standing": {
+            "precision": 0.3636,
+            "recall": 0.5301,
+            "f1-score": 0.4314,
+            "support": 83
+          },
+          "waving": {
+            "precision": 0.875,
+            "recall": 0.5638,
+            "f1-score": 0.6857,
+            "support": 149
+          },
+          "walking": {
+            "precision": 0.6786,
+            "recall": 0.6196,
+            "f1-score": 0.6477,
+            "support": 92
+          },
+          "clapping": {
+            "precision": 0.6609,
+            "recall": 0.8984,
+            "f1-score": 0.7616,
+            "support": 128
+          },
+          "punching_kicking": {
+            "precision": 0.4182,
+            "recall": 0.2949,
+            "f1-score": 0.3459,
+            "support": 78
+          }
+        },
+        "confusion_matrix": [
+          [
+            44,
+            3,
+            7,
+            26,
+            3
+          ],
+          [
+            23,
+            84,
+            18,
+            7,
+            17
+          ],
+          [
+            11,
+            8,
+            57,
+            4,
+            12
+          ],
+          [
+            12,
+            1,
+            0,
+            115,
+            0
+          ],
+          [
+            31,
+            0,
+            2,
+            22,
+            23
+          ]
+        ],
+        "top_confusions": [
+          {
+            "true": "punching_kicking",
+            "predicted": "standing",
+            "count": 31
+          },
+          {
+            "true": "standing",
+            "predicted": "clapping",
+            "count": 26
+          },
+          {
+            "true": "waving",
+            "predicted": "standing",
+            "count": 23
+          },
+          {
+            "true": "punching_kicking",
+            "predicted": "clapping",
+            "count": 22
+          },
+          {
+            "true": "waving",
+            "predicted": "walking",
+            "count": 18
+          }
+        ],
+        "by_source": {
+          "public": {
+            "windows": 311,
+            "accuracy": 0.49517684887459806,
+            "macro_f1": 0.4539114001221919,
+            "per_class": {
+              "standing": {
+                "precision": 0.337,
+                "recall": 0.5439,
+                "f1-score": 0.4161,
+                "support": 57
+              },
+              "waving": {
+                "precision": 0.4211,
+                "recall": 0.1633,
+                "f1-score": 0.2353,
+                "support": 49
+              },
+              "walking": {
+                "precision": 0.5,
+                "recall": 0.54,
+                "f1-score": 0.5192,
+                "support": 50
+              },
+              "clapping": {
+                "precision": 0.5963,
+                "recall": 0.8442,
+                "f1-score": 0.6989,
+                "support": 77
+              },
+              "punching_kicking": {
+                "precision": 0.6216,
+                "recall": 0.2949,
+                "f1-score": 0.4,
+                "support": 78
+              }
+            },
+            "confusion_matrix": [
+              [
+                31,
+                3,
+                7,
+                13,
+                3
+              ],
+              [
+                12,
+                8,
+                18,
+                7,
+                4
+              ],
+              [
+                7,
+                7,
+                27,
+                2,
+                7
+              ],
+              [
+                11,
+                1,
+                0,
+                65,
+                0
+              ],
+              [
+                31,
+                0,
+                2,
+                22,
+                23
+              ]
+            ],
+            "top_confusions": [
+              {
+                "true": "punching_kicking",
+                "predicted": "standing",
+                "count": 31
+              },
+              {
+                "true": "punching_kicking",
+                "predicted": "clapping",
+                "count": 22
+              },
+              {
+                "true": "waving",
+                "predicted": "walking",
+                "count": 18
+              },
+              {
+                "true": "standing",
+                "predicted": "clapping",
+                "count": 13
+              },
+              {
+                "true": "waving",
+                "predicted": "standing",
+                "count": 12
+              }
+            ]
+          },
+          "own": {
+            "windows": 219,
+            "accuracy": 0.771689497716895,
+            "macro_f1": 0.7567216584311851,
+            "per_class": {
+              "standing": {
+                "precision": 0.4483,
+                "recall": 0.5,
+                "f1-score": 0.4727,
+                "support": 26
+              },
+              "waving": {
+                "precision": 0.987,
+                "recall": 0.76,
+                "f1-score": 0.8588,
+                "support": 100
+              },
+              "walking": {
+                "precision": 1.0,
+                "recall": 0.7143,
+                "f1-score": 0.8333,
+                "support": 42
+              },
+              "clapping": {
+                "precision": 0.7692,
+                "recall": 0.9804,
+                "f1-score": 0.8621,
+                "support": 51
+              },
+              "punching_kicking": {
+                "precision": null,
+                "recall": null,
+                "f1-score": null,
+                "support": 0
+              }
+            },
+            "confusion_matrix": [
+              [
+                13,
+                0,
+                0,
+                13,
+                0
+              ],
+              [
+                11,
+                76,
+                0,
+                0,
+                13
+              ],
+              [
+                4,
+                1,
+                30,
+                2,
+                5
+              ],
+              [
+                1,
+                0,
+                0,
+                50,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "top_confusions": [
+              {
+                "true": "standing",
+                "predicted": "clapping",
+                "count": 13
+              },
+              {
+                "true": "waving",
+                "predicted": "punching_kicking",
+                "count": 13
+              },
+              {
+                "true": "waving",
+                "predicted": "standing",
+                "count": 11
+              },
+              {
+                "true": "walking",
+                "predicted": "punching_kicking",
+                "count": 5
+              },
+              {
+                "true": "walking",
+                "predicted": "standing",
+                "count": 4
+              }
+            ]
+          }
+        },
+        "validation_macro_f1": 0.44964935491251284,
+        "train_windows": 4404
+      },
+      "scaling": {
+        "windows": 530,
+        "accuracy": 0.6396226415094339,
+        "macro_f1": 0.6181464293012449,
+        "per_class": {
+          "standing": {
+            "precision": 0.3866,
+            "recall": 0.5542,
+            "f1-score": 0.4554,
+            "support": 83
+          },
+          "waving": {
+            "precision": 0.7984,
+            "recall": 0.6913,
+            "f1-score": 0.741,
+            "support": 149
+          },
+          "walking": {
+            "precision": 0.7162,
+            "recall": 0.5761,
+            "f1-score": 0.6386,
+            "support": 92
+          },
+          "clapping": {
+            "precision": 0.7388,
+            "recall": 0.7734,
+            "f1-score": 0.7557,
+            "support": 128
+          },
+          "punching_kicking": {
+            "precision": 0.5135,
+            "recall": 0.4872,
+            "f1-score": 0.5,
+            "support": 78
+          }
+        },
+        "confusion_matrix": [
+          [
+            46,
+            8,
+            0,
+            20,
+            9
+          ],
+          [
+            15,
+            103,
+            19,
+            7,
+            5
+          ],
+          [
+            20,
+            2,
+            53,
+            3,
+            14
+          ],
+          [
+            14,
+            7,
+            0,
+            99,
+            8
+          ],
+          [
+            24,
+            9,
+            2,
+            5,
+            38
+          ]
+        ],
+        "top_confusions": [
+          {
+            "true": "punching_kicking",
+            "predicted": "standing",
+            "count": 24
+          },
+          {
+            "true": "standing",
+            "predicted": "clapping",
+            "count": 20
+          },
+          {
+            "true": "walking",
+            "predicted": "standing",
+            "count": 20
+          },
+          {
+            "true": "waving",
+            "predicted": "walking",
+            "count": 19
+          },
+          {
+            "true": "waving",
+            "predicted": "standing",
+            "count": 15
+          }
+        ],
+        "by_source": {
+          "public": {
+            "windows": 311,
+            "accuracy": 0.5337620578778135,
+            "macro_f1": 0.4985168700093204,
+            "per_class": {
+              "standing": {
+                "precision": 0.4125,
+                "recall": 0.5789,
+                "f1-score": 0.4818,
+                "support": 57
+              },
+              "waving": {
+                "precision": 0.2424,
+                "recall": 0.1633,
+                "f1-score": 0.1951,
+                "support": 49
+              },
+              "walking": {
+                "precision": 0.5435,
+                "recall": 0.5,
+                "f1-score": 0.5208,
+                "support": 50
+              },
+              "clapping": {
+                "precision": 0.7654,
+                "recall": 0.8052,
+                "f1-score": 0.7848,
+                "support": 77
+              },
+              "punching_kicking": {
+                "precision": 0.5352,
+                "recall": 0.4872,
+                "f1-score": 0.5101,
+                "support": 78
+              }
+            },
+            "confusion_matrix": [
+              [
+                33,
+                8,
+                0,
+                7,
+                9
+              ],
+              [
+                10,
+                8,
+                19,
+                7,
+                5
+              ],
+              [
+                13,
+                1,
+                25,
+                0,
+                11
+              ],
+              [
+                0,
+                7,
+                0,
+                62,
+                8
+              ],
+              [
+                24,
+                9,
+                2,
+                5,
+                38
+              ]
+            ],
+            "top_confusions": [
+              {
+                "true": "punching_kicking",
+                "predicted": "standing",
+                "count": 24
+              },
+              {
+                "true": "waving",
+                "predicted": "walking",
+                "count": 19
+              },
+              {
+                "true": "walking",
+                "predicted": "standing",
+                "count": 13
+              },
+              {
+                "true": "walking",
+                "predicted": "punching_kicking",
+                "count": 11
+              },
+              {
+                "true": "waving",
+                "predicted": "standing",
+                "count": 10
+              }
+            ]
+          },
+          "own": {
+            "windows": 219,
+            "accuracy": 0.7899543378995434,
+            "macro_f1": 0.7202315541601256,
+            "per_class": {
+              "standing": {
+                "precision": 0.3333,
+                "recall": 0.5,
+                "f1-score": 0.4,
+                "support": 26
+              },
+              "waving": {
+                "precision": 0.9896,
+                "recall": 0.95,
+                "f1-score": 0.9694,
+                "support": 100
+              },
+              "walking": {
+                "precision": 1.0,
+                "recall": 0.6667,
+                "f1-score": 0.8,
+                "support": 42
+              },
+              "clapping": {
+                "precision": 0.6981,
+                "recall": 0.7255,
+                "f1-score": 0.7115,
+                "support": 51
+              },
+              "punching_kicking": {
+                "precision": null,
+                "recall": null,
+                "f1-score": null,
+                "support": 0
+              }
+            },
+            "confusion_matrix": [
+              [
+                13,
+                0,
+                0,
+                13,
+                0
+              ],
+              [
+                5,
+                95,
+                0,
+                0,
+                0
+              ],
+              [
+                7,
+                1,
+                28,
+                3,
+                3
+              ],
+              [
+                14,
+                0,
+                0,
+                37,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "top_confusions": [
+              {
+                "true": "clapping",
+                "predicted": "standing",
+                "count": 14
+              },
+              {
+                "true": "standing",
+                "predicted": "clapping",
+                "count": 13
+              },
+              {
+                "true": "walking",
+                "predicted": "standing",
+                "count": 7
+              },
+              {
+                "true": "waving",
+                "predicted": "standing",
+                "count": 5
+              },
+              {
+                "true": "walking",
+                "predicted": "clapping",
+                "count": 3
+              }
+            ]
+          }
+        },
+        "validation_macro_f1": 0.5495881486769566,
+        "train_windows": 4404
+      },
+      "noise": {
+        "windows": 530,
+        "accuracy": 0.6018867924528302,
+        "macro_f1": 0.5817020268370711,
+        "per_class": {
+          "standing": {
+            "precision": 0.3784,
+            "recall": 0.506,
+            "f1-score": 0.433,
+            "support": 83
+          },
+          "waving": {
+            "precision": 0.8346,
+            "recall": 0.7114,
+            "f1-score": 0.7681,
+            "support": 149
+          },
+          "walking": {
+            "precision": 0.7639,
+            "recall": 0.5978,
+            "f1-score": 0.6707,
+            "support": 92
+          },
+          "clapping": {
+            "precision": 0.6484,
+            "recall": 0.6484,
+            "f1-score": 0.6484,
+            "support": 128
+          },
+          "punching_kicking": {
+            "precision": 0.3587,
+            "recall": 0.4231,
+            "f1-score": 0.3882,
+            "support": 78
+          }
+        },
+        "confusion_matrix": [
+          [
+            42,
+            4,
+            4,
+            23,
+            10
+          ],
+          [
+            18,
+            106,
+            11,
+            7,
+            7
+          ],
+          [
+            20,
+            11,
+            55,
+            1,
+            5
+          ],
+          [
+            4,
+            4,
+            0,
+            83,
+            37
+          ],
+          [
+            27,
+            2,
+            2,
+            14,
+            33
+          ]
+        ],
+        "top_confusions": [
+          {
+            "true": "clapping",
+            "predicted": "punching_kicking",
+            "count": 37
+          },
+          {
+            "true": "punching_kicking",
+            "predicted": "standing",
+            "count": 27
+          },
+          {
+            "true": "standing",
+            "predicted": "clapping",
+            "count": 23
+          },
+          {
+            "true": "walking",
+            "predicted": "standing",
+            "count": 20
+          },
+          {
+            "true": "waving",
+            "predicted": "standing",
+            "count": 18
+          }
+        ],
+        "by_source": {
+          "public": {
+            "windows": 311,
+            "accuracy": 0.5176848874598071,
+            "macro_f1": 0.48123341314481805,
+            "per_class": {
+              "standing": {
+                "precision": 0.3483,
+                "recall": 0.5439,
+                "f1-score": 0.4247,
+                "support": 57
+              },
+              "waving": {
+                "precision": 0.28,
+                "recall": 0.1429,
+                "f1-score": 0.1892,
+                "support": 49
+              },
+              "walking": {
+                "precision": 0.6136,
+                "recall": 0.54,
+                "f1-score": 0.5745,
+                "support": 50
+              },
+              "clapping": {
+                "precision": 0.6632,
+                "recall": 0.8182,
+                "f1-score": 0.7326,
+                "support": 77
+              },
+              "punching_kicking": {
+                "precision": 0.569,
+                "recall": 0.4231,
+                "f1-score": 0.4853,
+                "support": 78
+              }
+            },
+            "confusion_matrix": [
+              [
+                31,
+                4,
+                4,
+                10,
+                8
+              ],
+              [
+                18,
+                7,
+                11,
+                7,
+                6
+              ],
+              [
+                9,
+                8,
+                27,
+                1,
+                5
+              ],
+              [
+                4,
+                4,
+                0,
+                63,
+                6
+              ],
+              [
+                27,
+                2,
+                2,
+                14,
+                33
+              ]
+            ],
+            "top_confusions": [
+              {
+                "true": "punching_kicking",
+                "predicted": "standing",
+                "count": 27
+              },
+              {
+                "true": "waving",
+                "predicted": "standing",
+                "count": 18
+              },
+              {
+                "true": "punching_kicking",
+                "predicted": "clapping",
+                "count": 14
+              },
+              {
+                "true": "waving",
+                "predicted": "walking",
+                "count": 11
+              },
+              {
+                "true": "standing",
+                "predicted": "clapping",
+                "count": 10
+              }
+            ]
+          },
+          "own": {
+            "windows": 219,
+            "accuracy": 0.7214611872146118,
+            "macro_f1": 0.6786804573314474,
+            "per_class": {
+              "standing": {
+                "precision": 0.5,
+                "recall": 0.4231,
+                "f1-score": 0.4583,
+                "support": 26
+              },
+              "waving": {
+                "precision": 0.9706,
+                "recall": 0.99,
+                "f1-score": 0.9802,
+                "support": 100
+              },
+              "walking": {
+                "precision": 1.0,
+                "recall": 0.6667,
+                "f1-score": 0.8,
+                "support": 42
+              },
+              "clapping": {
+                "precision": 0.6061,
+                "recall": 0.3922,
+                "f1-score": 0.4762,
+                "support": 51
+              },
+              "punching_kicking": {
+                "precision": null,
+                "recall": null,
+                "f1-score": null,
+                "support": 0
+              }
+            },
+            "confusion_matrix": [
+              [
+                11,
+                0,
+                0,
+                13,
+                2
+              ],
+              [
+                0,
+                99,
+                0,
+                0,
+                1
+              ],
+              [
+                11,
+                3,
+                28,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                20,
+                31
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "top_confusions": [
+              {
+                "true": "clapping",
+                "predicted": "punching_kicking",
+                "count": 31
+              },
+              {
+                "true": "standing",
+                "predicted": "clapping",
+                "count": 13
+              },
+              {
+                "true": "walking",
+                "predicted": "standing",
+                "count": 11
+              },
+              {
+                "true": "walking",
+                "predicted": "waving",
+                "count": 3
+              },
+              {
+                "true": "standing",
+                "predicted": "punching_kicking",
+                "count": 2
+              }
+            ]
+          }
+        },
+        "validation_macro_f1": 0.5421483073794113,
+        "train_windows": 4404
+      }
+    },
+    "cnn": {
+      "none": {
+        "windows": 530,
+        "accuracy": 0.6056603773584905,
+        "macro_f1": 0.583604608409392,
+        "per_class": {
+          "standing": {
+            "precision": 0.4369,
+            "recall": 0.5422,
+            "f1-score": 0.4839,
+            "support": 83
+          },
+          "waving": {
+            "precision": 0.8947,
+            "recall": 0.4564,
+            "f1-score": 0.6044,
+            "support": 149
+          },
+          "walking": {
+            "precision": 0.6465,
+            "recall": 0.6957,
+            "f1-score": 0.6702,
+            "support": 92
+          },
+          "clapping": {
+            "precision": 0.7368,
+            "recall": 0.875,
+            "f1-score": 0.8,
+            "support": 128
+          },
+          "punching_kicking": {
+            "precision": 0.32,
+            "recall": 0.4103,
+            "f1-score": 0.3596,
+            "support": 78
+          }
+        },
+        "confusion_matrix": [
+          [
+            45,
+            0,
+            8,
+            19,
+            11
+          ],
+          [
+            7,
+            68,
+            24,
+            7,
+            43
+          ],
+          [
+            13,
+            5,
+            64,
+            1,
+            9
+          ],
+          [
+            9,
+            2,
+            0,
+            112,
+            5
+          ],
+          [
+            29,
+            1,
+            3,
+            13,
+            32
+          ]
+        ],
+        "top_confusions": [
+          {
+            "true": "waving",
+            "predicted": "punching_kicking",
+            "count": 43
+          },
+          {
+            "true": "punching_kicking",
+            "predicted": "standing",
+            "count": 29
+          },
+          {
+            "true": "waving",
+            "predicted": "walking",
+            "count": 24
+          },
+          {
+            "true": "standing",
+            "predicted": "clapping",
+            "count": 19
+          },
+          {
+            "true": "walking",
+            "predicted": "standing",
+            "count": 13
+          }
+        ],
+        "by_source": {
+          "public": {
+            "windows": 311,
+            "accuracy": 0.5466237942122186,
+            "macro_f1": 0.5053603677779208,
+            "per_class": {
+              "standing": {
+                "precision": 0.4096,
+                "recall": 0.5965,
+                "f1-score": 0.4857,
+                "support": 57
+              },
+              "waving": {
+                "precision": 0.5333,
+                "recall": 0.1633,
+                "f1-score": 0.25,
+                "support": 49
+              },
+              "walking": {
+                "precision": 0.4776,
+                "recall": 0.64,
+                "f1-score": 0.547,
+                "support": 50
+              },
+              "clapping": {
+                "precision": 0.7111,
+                "recall": 0.8312,
+                "f1-score": 0.7665,
+                "support": 77
+              },
+              "punching_kicking": {
+                "precision": 0.5714,
+                "recall": 0.4103,
+                "f1-score": 0.4776,
+                "support": 78
+              }
+            },
+            "confusion_matrix": [
+              [
+                34,
+                0,
+                8,
+                6,
+                9
+              ],
+              [
+                7,
+                8,
+                24,
+                7,
+                3
+              ],
+              [
+                7,
+                4,
+                32,
+                0,
+                7
+              ],
+              [
+                6,
+                2,
+                0,
+                64,
+                5
+              ],
+              [
+                29,
+                1,
+                3,
+                13,
+                32
+              ]
+            ],
+            "top_confusions": [
+              {
+                "true": "punching_kicking",
+                "predicted": "standing",
+                "count": 29
+              },
+              {
+                "true": "waving",
+                "predicted": "walking",
+                "count": 24
+              },
+              {
+                "true": "punching_kicking",
+                "predicted": "clapping",
+                "count": 13
+              },
+              {
+                "true": "standing",
+                "predicted": "punching_kicking",
+                "count": 9
+              },
+              {
+                "true": "standing",
+                "predicted": "walking",
+                "count": 8
+              }
+            ]
+          },
+          "own": {
+            "windows": 219,
+            "accuracy": 0.6894977168949772,
+            "macro_f1": 0.7345062178652021,
+            "per_class": {
+              "standing": {
+                "precision": 0.55,
+                "recall": 0.4231,
+                "f1-score": 0.4783,
+                "support": 26
+              },
+              "waving": {
+                "precision": 0.9836,
+                "recall": 0.6,
+                "f1-score": 0.7453,
+                "support": 100
+              },
+              "walking": {
+                "precision": 1.0,
+                "recall": 0.7619,
+                "f1-score": 0.8649,
+                "support": 42
+              },
+              "clapping": {
+                "precision": 0.7742,
+                "recall": 0.9412,
+                "f1-score": 0.8496,
+                "support": 51
+              },
+              "punching_kicking": {
+                "precision": null,
+                "recall": null,
+                "f1-score": null,
+                "support": 0
+              }
+            },
+            "confusion_matrix": [
+              [
+                11,
+                0,
+                0,
+                13,
+                2
+              ],
+              [
+                0,
+                60,
+                0,
+                0,
+                40
+              ],
+              [
+                6,
+                1,
+                32,
+                1,
+                2
+              ],
+              [
+                3,
+                0,
+                0,
+                48,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "top_confusions": [
+              {
+                "true": "waving",
+                "predicted": "punching_kicking",
+                "count": 40
+              },
+              {
+                "true": "standing",
+                "predicted": "clapping",
+                "count": 13
+              },
+              {
+                "true": "walking",
+                "predicted": "standing",
+                "count": 6
+              },
+              {
+                "true": "clapping",
+                "predicted": "standing",
+                "count": 3
+              },
+              {
+                "true": "standing",
+                "predicted": "punching_kicking",
+                "count": 2
+              }
+            ]
+          }
+        },
+        "validation_macro_f1": 0.49751401118632754,
+        "train_windows": 2202
+      },
+      "flip": {
+        "windows": 530,
+        "accuracy": 0.6867924528301886,
+        "macro_f1": 0.6575781673832379,
+        "per_class": {
+          "standing": {
+            "precision": 0.6747,
+            "recall": 0.6747,
+            "f1-score": 0.6747,
+            "support": 83
+          },
+          "waving": {
+            "precision": 0.797,
+            "recall": 0.7114,
+            "f1-score": 0.7518,
+            "support": 149
+          },
+          "walking": {
+            "precision": 0.6463,
+            "recall": 0.5761,
+            "f1-score": 0.6092,
+            "support": 92
+          },
+          "clapping": {
+            "precision": 0.7143,
+            "recall": 0.8984,
+            "f1-score": 0.7958,
+            "support": 128
+          },
+          "punching_kicking": {
+            "precision": 0.4789,
+            "recall": 0.4359,
+            "f1-score": 0.4564,
+            "support": 78
+          }
+        },
+        "confusion_matrix": [
+          [
+            56,
+            6,
+            4,
+            10,
+            7
+          ],
+          [
+            2,
+            106,
+            23,
+            7,
+            11
+          ],
+          [
+            6,
+            10,
+            53,
+            6,
+            17
+          ],
+          [
+            9,
+            2,
+            0,
+            115,
+            2
+          ],
+          [
+            10,
+            9,
+            2,
+            23,
+            34
+          ]
+        ],
+        "top_confusions": [
+          {
+            "true": "waving",
+            "predicted": "walking",
+            "count": 23
+          },
+          {
+            "true": "punching_kicking",
+            "predicted": "clapping",
+            "count": 23
+          },
+          {
+            "true": "walking",
+            "predicted": "punching_kicking",
+            "count": 17
+          },
+          {
+            "true": "waving",
+            "predicted": "punching_kicking",
+            "count": 11
+          },
+          {
+            "true": "standing",
+            "predicted": "clapping",
+            "count": 10
+          }
+        ],
+        "by_source": {
+          "public": {
+            "windows": 311,
+            "accuracy": 0.5434083601286174,
+            "macro_f1": 0.513763074110786,
+            "per_class": {
+              "standing": {
+                "precision": 0.5455,
+                "recall": 0.5263,
+                "f1-score": 0.5357,
+                "support": 57
+              },
+              "waving": {
+                "precision": 0.3421,
+                "recall": 0.2653,
+                "f1-score": 0.2989,
+                "support": 49
+              },
+              "walking": {
+                "precision": 0.4912,
+                "recall": 0.56,
+                "f1-score": 0.5234,
+                "support": 50
+              },
+              "clapping": {
+                "precision": 0.6154,
+                "recall": 0.8312,
+                "f1-score": 0.7072,
+                "support": 77
+              },
+              "punching_kicking": {
+                "precision": 0.5965,
+                "recall": 0.4359,
+                "f1-score": 0.5037,
+                "support": 78
+              }
+            },
+            "confusion_matrix": [
+              [
+                30,
+                6,
+                4,
+                10,
+                7
+              ],
+              [
+                2,
+                13,
+                23,
+                7,
+                4
+              ],
+              [
+                4,
+                8,
+                28,
+                0,
+                10
+              ],
+              [
+                9,
+                2,
+                0,
+                64,
+                2
+              ],
+              [
+                10,
+                9,
+                2,
+                23,
+                34
+              ]
+            ],
+            "top_confusions": [
+              {
+                "true": "waving",
+                "predicted": "walking",
+                "count": 23
+              },
+              {
+                "true": "punching_kicking",
+                "predicted": "clapping",
+                "count": 23
+              },
+              {
+                "true": "standing",
+                "predicted": "clapping",
+                "count": 10
+              },
+              {
+                "true": "walking",
+                "predicted": "punching_kicking",
+                "count": 10
+              },
+              {
+                "true": "punching_kicking",
+                "predicted": "standing",
+                "count": 10
+              }
+            ]
+          },
+          "own": {
+            "windows": 219,
+            "accuracy": 0.8904109589041096,
+            "macro_f1": 0.9018805544924948,
+            "per_class": {
+              "standing": {
+                "precision": 0.9286,
+                "recall": 1.0,
+                "f1-score": 0.963,
+                "support": 26
+              },
+              "waving": {
+                "precision": 0.9789,
+                "recall": 0.93,
+                "f1-score": 0.9538,
+                "support": 100
+              },
+              "walking": {
+                "precision": 1.0,
+                "recall": 0.5952,
+                "f1-score": 0.7463,
+                "support": 42
+              },
+              "clapping": {
+                "precision": 0.8947,
+                "recall": 1.0,
+                "f1-score": 0.9444,
+                "support": 51
+              },
+              "punching_kicking": {
+                "precision": null,
+                "recall": null,
+                "f1-score": null,
+                "support": 0
+              }
+            },
+            "confusion_matrix": [
+              [
+                26,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                93,
+                0,
+                0,
+                7
+              ],
+              [
+                2,
+                2,
+                25,
+                6,
+                7
+              ],
+              [
+                0,
+                0,
+                0,
+                51,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "top_confusions": [
+              {
+                "true": "waving",
+                "predicted": "punching_kicking",
+                "count": 7
+              },
+              {
+                "true": "walking",
+                "predicted": "punching_kicking",
+                "count": 7
+              },
+              {
+                "true": "walking",
+                "predicted": "clapping",
+                "count": 6
+              },
+              {
+                "true": "walking",
+                "predicted": "standing",
+                "count": 2
+              },
+              {
+                "true": "walking",
+                "predicted": "waving",
+                "count": 2
+              }
+            ]
+          }
+        },
+        "validation_macro_f1": 0.5247842276048761,
+        "train_windows": 4404
+      },
+      "rotation": {
+        "windows": 530,
+        "accuracy": 0.6943396226415094,
+        "macro_f1": 0.6574889924889924,
+        "per_class": {
+          "standing": {
+            "precision": 0.4624,
+            "recall": 0.5181,
+            "f1-score": 0.4886,
+            "support": 83
+          },
+          "waving": {
+            "precision": 0.8926,
+            "recall": 0.7248,
+            "f1-score": 0.8,
+            "support": 149
+          },
+          "walking": {
+            "precision": 0.7158,
+            "recall": 0.7391,
+            "f1-score": 0.7273,
+            "support": 92
+          },
+          "clapping": {
+            "precision": 0.6982,
+            "recall": 0.9219,
+            "f1-score": 0.7946,
+            "support": 128
+          },
+          "punching_kicking": {
+            "precision": 0.5962,
+            "recall": 0.3974,
+            "f1-score": 0.4769,
+            "support": 78
+          }
+        },
+        "confusion_matrix": [
+          [
+            43,
+            3,
+            1,
+            28,
+            8
+          ],
+          [
+            3,
+            108,
+            24,
+            7,
+            7
+          ],
+          [
+            15,
+            4,
+            68,
+            0,
+            5
+          ],
+          [
+            9,
+            0,
+            0,
+            118,
+            1
+          ],
+          [
+            23,
+            6,
+            2,
+            16,
+            31
+          ]
+        ],
+        "top_confusions": [
+          {
+            "true": "standing",
+            "predicted": "clapping",
+            "count": 28
+          },
+          {
+            "true": "waving",
+            "predicted": "walking",
+            "count": 24
+          },
+          {
+            "true": "punching_kicking",
+            "predicted": "standing",
+            "count": 23
+          },
+          {
+            "true": "punching_kicking",
+            "predicted": "clapping",
+            "count": 16
+          },
+          {
+            "true": "walking",
+            "predicted": "standing",
+            "count": 15
+          }
+        ],
+        "by_source": {
+          "public": {
+            "windows": 311,
+            "accuracy": 0.5466237942122186,
+            "macro_f1": 0.503934657214456,
+            "per_class": {
+              "standing": {
+                "precision": 0.3947,
+                "recall": 0.5263,
+                "f1-score": 0.4511,
+                "support": 57
+              },
+              "waving": {
+                "precision": 0.4211,
+                "recall": 0.1633,
+                "f1-score": 0.2353,
+                "support": 49
+              },
+              "walking": {
+                "precision": 0.5574,
+                "recall": 0.68,
+                "f1-score": 0.6126,
+                "support": 50
+              },
+              "clapping": {
+                "precision": 0.6381,
+                "recall": 0.8701,
+                "f1-score": 0.7363,
+                "support": 77
+              },
+              "punching_kicking": {
+                "precision": 0.62,
+                "recall": 0.3974,
+                "f1-score": 0.4844,
+                "support": 78
+              }
+            },
+            "confusion_matrix": [
+              [
+                30,
+                3,
+                1,
+                15,
+                8
+              ],
+              [
+                3,
+                8,
+                24,
+                7,
+                7
+              ],
+              [
+                11,
+                2,
+                34,
+                0,
+                3
+              ],
+              [
+                9,
+                0,
+                0,
+                67,
+                1
+              ],
+              [
+                23,
+                6,
+                2,
+                16,
+                31
+              ]
+            ],
+            "top_confusions": [
+              {
+                "true": "waving",
+                "predicted": "walking",
+                "count": 24
+              },
+              {
+                "true": "punching_kicking",
+                "predicted": "standing",
+                "count": 23
+              },
+              {
+                "true": "punching_kicking",
+                "predicted": "clapping",
+                "count": 16
+              },
+              {
+                "true": "standing",
+                "predicted": "clapping",
+                "count": 15
+              },
+              {
+                "true": "walking",
+                "predicted": "standing",
+                "count": 11
+              }
+            ]
+          },
+          "own": {
+            "windows": 219,
+            "accuracy": 0.9041095890410958,
+            "macro_f1": 0.8441108841340204,
+            "per_class": {
+              "standing": {
+                "precision": 0.7647,
+                "recall": 0.5,
+                "f1-score": 0.6047,
+                "support": 26
+              },
+              "waving": {
+                "precision": 0.9804,
+                "recall": 1.0,
+                "f1-score": 0.9901,
+                "support": 100
+              },
+              "walking": {
+                "precision": 1.0,
+                "recall": 0.8095,
+                "f1-score": 0.8947,
+                "support": 42
+              },
+              "clapping": {
+                "precision": 0.7969,
+                "recall": 1.0,
+                "f1-score": 0.887,
+                "support": 51
+              },
+              "punching_kicking": {
+                "precision": null,
+                "recall": null,
+                "f1-score": null,
+                "support": 0
+              }
+            },
+            "confusion_matrix": [
+              [
+                13,
+                0,
+                0,
+                13,
+                0
+              ],
+              [
+                0,
+                100,
+                0,
+                0,
+                0
+              ],
+              [
+                4,
+                2,
+                34,
+                0,
+                2
+              ],
+              [
+                0,
+                0,
+                0,
+                51,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "top_confusions": [
+              {
+                "true": "standing",
+                "predicted": "clapping",
+                "count": 13
+              },
+              {
+                "true": "walking",
+                "predicted": "standing",
+                "count": 4
+              },
+              {
+                "true": "walking",
+                "predicted": "waving",
+                "count": 2
+              },
+              {
+                "true": "walking",
+                "predicted": "punching_kicking",
+                "count": 2
+              }
+            ]
+          }
+        },
+        "validation_macro_f1": 0.5219864623782879,
+        "train_windows": 4404
+      },
+      "scaling": {
+        "windows": 530,
+        "accuracy": 0.590566037735849,
+        "macro_f1": 0.5814402541728751,
+        "per_class": {
+          "standing": {
+            "precision": 0.4639,
+            "recall": 0.5422,
+            "f1-score": 0.5,
+            "support": 83
+          },
+          "waving": {
+            "precision": 0.9318,
+            "recall": 0.5503,
+            "f1-score": 0.692,
+            "support": 149
+          },
+          "walking": {
+            "precision": 0.6522,
+            "recall": 0.6522,
+            "f1-score": 0.6522,
+            "support": 92
+          },
+          "clapping": {
+            "precision": 0.6466,
+            "recall": 0.6719,
+            "f1-score": 0.659,
+            "support": 128
+          },
+          "punching_kicking": {
+            "precision": 0.3333,
+            "recall": 0.5128,
+            "f1-score": 0.404,
+            "support": 78
+          }
+        },
+        "confusion_matrix": [
+          [
+            45,
+            2,
+            3,
+            24,
+            9
+          ],
+          [
+            8,
+            82,
+            26,
+            7,
+            26
+          ],
+          [
+            16,
+            2,
+            60,
+            2,
+            12
+          ],
+          [
+            8,
+            1,
+            0,
+            86,
+            33
+          ],
+          [
+            20,
+            1,
+            3,
+            14,
+            40
+          ]
+        ],
+        "top_confusions": [
+          {
+            "true": "clapping",
+            "predicted": "punching_kicking",
+            "count": 33
+          },
+          {
+            "true": "waving",
+            "predicted": "walking",
+            "count": 26
+          },
+          {
+            "true": "waving",
+            "predicted": "punching_kicking",
+            "count": 26
+          },
+          {
+            "true": "standing",
+            "predicted": "clapping",
+            "count": 24
+          },
+          {
+            "true": "punching_kicking",
+            "predicted": "standing",
+            "count": 20
+          }
+        ],
+        "by_source": {
+          "public": {
+            "windows": 311,
+            "accuracy": 0.5659163987138264,
+            "macro_f1": 0.5161207566224264,
+            "per_class": {
+              "standing": {
+                "precision": 0.4211,
+                "recall": 0.5614,
+                "f1-score": 0.4812,
+                "support": 57
+              },
+              "waving": {
+                "precision": 0.5833,
+                "recall": 0.1429,
+                "f1-score": 0.2295,
+                "support": 49
+              },
+              "walking": {
+                "precision": 0.5,
+                "recall": 0.6,
+                "f1-score": 0.5455,
+                "support": 50
+              },
+              "clapping": {
+                "precision": 0.67,
+                "recall": 0.8701,
+                "f1-score": 0.7571,
+                "support": 77
+              },
+              "punching_kicking": {
+                "precision": 0.6349,
+                "recall": 0.5128,
+                "f1-score": 0.5674,
+                "support": 78
+              }
+            },
+            "confusion_matrix": [
+              [
+                32,
+                2,
+                3,
+                11,
+                9
+              ],
+              [
+                8,
+                7,
+                24,
+                7,
+                3
+              ],
+              [
+                8,
+                1,
+                30,
+                1,
+                10
+              ],
+              [
+                8,
+                1,
+                0,
+                67,
+                1
+              ],
+              [
+                20,
+                1,
+                3,
+                14,
+                40
+              ]
+            ],
+            "top_confusions": [
+              {
+                "true": "waving",
+                "predicted": "walking",
+                "count": 24
+              },
+              {
+                "true": "punching_kicking",
+                "predicted": "standing",
+                "count": 20
+              },
+              {
+                "true": "punching_kicking",
+                "predicted": "clapping",
+                "count": 14
+              },
+              {
+                "true": "standing",
+                "predicted": "clapping",
+                "count": 11
+              },
+              {
+                "true": "walking",
+                "predicted": "punching_kicking",
+                "count": 10
+              }
+            ]
+          },
+          "own": {
+            "windows": 219,
+            "accuracy": 0.6255707762557078,
+            "macro_f1": 0.6671639949565482,
+            "per_class": {
+              "standing": {
+                "precision": 0.619,
+                "recall": 0.5,
+                "f1-score": 0.5532,
+                "support": 26
+              },
+              "waving": {
+                "precision": 0.9868,
+                "recall": 0.75,
+                "f1-score": 0.8523,
+                "support": 100
+              },
+              "walking": {
+                "precision": 0.9375,
+                "recall": 0.7143,
+                "f1-score": 0.8108,
+                "support": 42
+              },
+              "clapping": {
+                "precision": 0.5758,
+                "recall": 0.3725,
+                "f1-score": 0.4524,
+                "support": 51
+              },
+              "punching_kicking": {
+                "precision": null,
+                "recall": null,
+                "f1-score": null,
+                "support": 0
+              }
+            },
+            "confusion_matrix": [
+              [
+                13,
+                0,
+                0,
+                13,
+                0
+              ],
+              [
+                0,
+                75,
+                2,
+                0,
+                23
+              ],
+              [
+                8,
+                1,
+                30,
+                1,
+                2
+              ],
+              [
+                0,
+                0,
+                0,
+                19,
+                32
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "top_confusions": [
+              {
+                "true": "clapping",
+                "predicted": "punching_kicking",
+                "count": 32
+              },
+              {
+                "true": "waving",
+                "predicted": "punching_kicking",
+                "count": 23
+              },
+              {
+                "true": "standing",
+                "predicted": "clapping",
+                "count": 13
+              },
+              {
+                "true": "walking",
+                "predicted": "standing",
+                "count": 8
+              },
+              {
+                "true": "waving",
+                "predicted": "walking",
+                "count": 2
+              }
+            ]
+          }
+        },
+        "validation_macro_f1": 0.5387260561569719,
+        "train_windows": 4404
+      },
+      "noise": {
+        "windows": 530,
+        "accuracy": 0.630188679245283,
+        "macro_f1": 0.6087856068205839,
+        "per_class": {
+          "standing": {
+            "precision": 0.4554,
+            "recall": 0.5542,
+            "f1-score": 0.5,
+            "support": 83
+          },
+          "waving": {
+            "precision": 0.8795,
+            "recall": 0.4899,
+            "f1-score": 0.6293,
+            "support": 149
+          },
+          "walking": {
+            "precision": 0.5664,
+            "recall": 0.6957,
+            "f1-score": 0.6244,
+            "support": 92
+          },
+          "clapping": {
+            "precision": 0.7467,
+            "recall": 0.875,
+            "f1-score": 0.8058,
+            "support": 128
+          },
+          "punching_kicking": {
+            "precision": 0.4699,
+            "recall": 0.5,
+            "f1-score": 0.4845,
+            "support": 78
+          }
+        },
+        "confusion_matrix": [
+          [
+            46,
+            4,
+            8,
+            19,
+            6
+          ],
+          [
+            6,
+            73,
+            40,
+            7,
+            23
+          ],
+          [
+            14,
+            3,
+            64,
+            0,
+            11
+          ],
+          [
+            10,
+            2,
+            0,
+            112,
+            4
+          ],
+          [
+            25,
+            1,
+            1,
+            12,
+            39
+          ]
+        ],
+        "top_confusions": [
+          {
+            "true": "waving",
+            "predicted": "walking",
+            "count": 40
+          },
+          {
+            "true": "punching_kicking",
+            "predicted": "standing",
+            "count": 25
+          },
+          {
+            "true": "waving",
+            "predicted": "punching_kicking",
+            "count": 23
+          },
+          {
+            "true": "standing",
+            "predicted": "clapping",
+            "count": 19
+          },
+          {
+            "true": "walking",
+            "predicted": "standing",
+            "count": 14
+          }
+        ],
+        "by_source": {
+          "public": {
+            "windows": 311,
+            "accuracy": 0.5594855305466238,
+            "macro_f1": 0.5130954349455694,
+            "per_class": {
+              "standing": {
+                "precision": 0.4217,
+                "recall": 0.614,
+                "f1-score": 0.5,
+                "support": 57
+              },
+              "waving": {
+                "precision": 0.4375,
+                "recall": 0.1429,
+                "f1-score": 0.2154,
+                "support": 49
+              },
+              "walking": {
+                "precision": 0.4677,
+                "recall": 0.58,
+                "f1-score": 0.5179,
+                "support": 50
+              },
+              "clapping": {
+                "precision": 0.7191,
+                "recall": 0.8312,
+                "f1-score": 0.7711,
+                "support": 77
+              },
+              "punching_kicking": {
+                "precision": 0.6393,
+                "recall": 0.5,
+                "f1-score": 0.5612,
+                "support": 78
+              }
+            },
+            "confusion_matrix": [
+              [
+                35,
+                4,
+                8,
+                6,
+                4
+              ],
+              [
+                6,
+                7,
+                24,
+                7,
+                5
+              ],
+              [
+                10,
+                2,
+                29,
+                0,
+                9
+              ],
+              [
+                7,
+                2,
+                0,
+                64,
+                4
+              ],
+              [
+                25,
+                1,
+                1,
+                12,
+                39
+              ]
+            ],
+            "top_confusions": [
+              {
+                "true": "punching_kicking",
+                "predicted": "standing",
+                "count": 25
+              },
+              {
+                "true": "waving",
+                "predicted": "walking",
+                "count": 24
+              },
+              {
+                "true": "punching_kicking",
+                "predicted": "clapping",
+                "count": 12
+              },
+              {
+                "true": "walking",
+                "predicted": "standing",
+                "count": 10
+              },
+              {
+                "true": "walking",
+                "predicted": "punching_kicking",
+                "count": 9
+              }
+            ]
+          },
+          "own": {
+            "windows": 219,
+            "accuracy": 0.730593607305936,
+            "macro_f1": 0.7250625477156286,
+            "per_class": {
+              "standing": {
+                "precision": 0.6111,
+                "recall": 0.4231,
+                "f1-score": 0.5,
+                "support": 26
+              },
+              "waving": {
+                "precision": 0.9851,
+                "recall": 0.66,
+                "f1-score": 0.7904,
+                "support": 100
+              },
+              "walking": {
+                "precision": 0.6863,
+                "recall": 0.8333,
+                "f1-score": 0.7527,
+                "support": 42
+              },
+              "clapping": {
+                "precision": 0.7869,
+                "recall": 0.9412,
+                "f1-score": 0.8571,
+                "support": 51
+              },
+              "punching_kicking": {
+                "precision": null,
+                "recall": null,
+                "f1-score": null,
+                "support": 0
+              }
+            },
+            "confusion_matrix": [
+              [
+                11,
+                0,
+                0,
+                13,
+                2
+              ],
+              [
+                0,
+                66,
+                16,
+                0,
+                18
+              ],
+              [
+                4,
+                1,
+                35,
+                0,
+                2
+              ],
+              [
+                3,
+                0,
+                0,
+                48,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "top_confusions": [
+              {
+                "true": "waving",
+                "predicted": "punching_kicking",
+                "count": 18
+              },
+              {
+                "true": "waving",
+                "predicted": "walking",
+                "count": 16
+              },
+              {
+                "true": "standing",
+                "predicted": "clapping",
+                "count": 13
+              },
+              {
+                "true": "walking",
+                "predicted": "standing",
+                "count": 4
+              },
+              {
+                "true": "clapping",
+                "predicted": "standing",
+                "count": 3
+              }
+            ]
+          }
+        },
+        "validation_macro_f1": 0.5163456119772517,
+        "train_windows": 4404
+      }
+    }
+  },
+  "existing_lstm": {
+    "windows": 530,
+    "accuracy": 0.6679245283018868,
+    "macro_f1": 0.6303391637756823,
+    "per_class": {
+      "standing": {
+        "precision": 0.6061,
+        "recall": 0.7229,
+        "f1-score": 0.6593,
+        "support": 83
+      },
+      "waving": {
+        "precision": 0.8667,
+        "recall": 0.698,
+        "f1-score": 0.7732,
+        "support": 149
+      },
+      "walking": {
+        "precision": 0.675,
+        "recall": 0.587,
+        "f1-score": 0.6279,
+        "support": 92
+      },
+      "clapping": {
+        "precision": 0.689,
+        "recall": 0.8828,
+        "f1-score": 0.774,
+        "support": 128
+      },
+      "punching_kicking": {
+        "precision": 0.3433,
+        "recall": 0.2949,
+        "f1-score": 0.3172,
+        "support": 78
+      }
+    },
+    "confusion_matrix": [
+      [
+        60,
+        3,
+        0,
+        9,
+        11
+      ],
+      [
+        4,
+        104,
+        24,
+        7,
+        10
+      ],
+      [
+        10,
+        3,
+        54,
+        7,
+        18
+      ],
+      [
+        6,
+        3,
+        1,
+        113,
+        5
+      ],
+      [
+        19,
+        7,
+        1,
+        28,
+        23
+      ]
+    ],
+    "top_confusions": [
+      {
+        "true": "punching_kicking",
+        "predicted": "clapping",
+        "count": 28
+      },
+      {
+        "true": "waving",
+        "predicted": "walking",
+        "count": 24
+      },
+      {
+        "true": "punching_kicking",
+        "predicted": "standing",
+        "count": 19
+      },
+      {
+        "true": "walking",
+        "predicted": "punching_kicking",
+        "count": 18
+      },
+      {
+        "true": "standing",
+        "predicted": "punching_kicking",
+        "count": 11
+      }
+    ],
+    "by_source": {
+      "public": {
+        "windows": 311,
+        "accuracy": 0.5144694533762058,
+        "macro_f1": 0.4813844036963689,
+        "per_class": {
+          "standing": {
+            "precision": 0.5075,
+            "recall": 0.5965,
+            "f1-score": 0.5484,
+            "support": 57
+          },
+          "waving": {
+            "precision": 0.4074,
+            "recall": 0.2245,
+            "f1-score": 0.2895,
+            "support": 49
+          },
+          "walking": {
+            "precision": 0.5094,
+            "recall": 0.54,
+            "f1-score": 0.5243,
+            "support": 50
+          },
+          "clapping": {
+            "precision": 0.5963,
+            "recall": 0.8442,
+            "f1-score": 0.6989,
+            "support": 77
+          },
+          "punching_kicking": {
+            "precision": 0.4182,
+            "recall": 0.2949,
+            "f1-score": 0.3459,
+            "support": 78
+          }
+        },
+        "confusion_matrix": [
+          [
+            34,
+            3,
+            0,
+            9,
+            11
+          ],
+          [
+            4,
+            11,
+            24,
+            7,
+            3
+          ],
+          [
+            7,
+            3,
+            27,
+            0,
+            13
+          ],
+          [
+            3,
+            3,
+            1,
+            65,
+            5
+          ],
+          [
+            19,
+            7,
+            1,
+            28,
+            23
+          ]
+        ],
+        "top_confusions": [
+          {
+            "true": "punching_kicking",
+            "predicted": "clapping",
+            "count": 28
+          },
+          {
+            "true": "waving",
+            "predicted": "walking",
+            "count": 24
+          },
+          {
+            "true": "punching_kicking",
+            "predicted": "standing",
+            "count": 19
+          },
+          {
+            "true": "walking",
+            "predicted": "punching_kicking",
+            "count": 13
+          },
+          {
+            "true": "standing",
+            "predicted": "punching_kicking",
+            "count": 11
+          }
+        ]
+      },
+      "own": {
+        "windows": 219,
+        "accuracy": 0.8858447488584474,
+        "macro_f1": 0.8871378417741955,
+        "per_class": {
+          "standing": {
+            "precision": 0.8125,
+            "recall": 1.0,
+            "f1-score": 0.8966,
+            "support": 26
+          },
+          "waving": {
+            "precision": 1.0,
+            "recall": 0.93,
+            "f1-score": 0.9637,
+            "support": 100
+          },
+          "walking": {
+            "precision": 1.0,
+            "recall": 0.6429,
+            "f1-score": 0.7826,
+            "support": 42
+          },
+          "clapping": {
+            "precision": 0.8727,
+            "recall": 0.9412,
+            "f1-score": 0.9057,
+            "support": 51
+          },
+          "punching_kicking": {
+            "precision": null,
+            "recall": null,
+            "f1-score": null,
+            "support": 0
+          }
+        },
+        "confusion_matrix": [
+          [
+            26,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            93,
+            0,
+            0,
+            7
+          ],
+          [
+            3,
+            0,
+            27,
+            7,
+            5
+          ],
+          [
+            3,
+            0,
+            0,
+            48,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "top_confusions": [
+          {
+            "true": "waving",
+            "predicted": "punching_kicking",
+            "count": 7
+          },
+          {
+            "true": "walking",
+            "predicted": "clapping",
+            "count": 7
+          },
+          {
+            "true": "walking",
+            "predicted": "punching_kicking",
+            "count": 5
+          },
+          {
+            "true": "walking",
+            "predicted": "standing",
+            "count": 3
+          },
+          {
+            "true": "clapping",
+            "predicted": "standing",
+            "count": 3
+          }
+        ]
+      }
+    },
+    "checkpoint": "best_lstm.pt"
+  },
+  "selected_for_demo": {
+    "model": "lstm",
+    "augmentation": "none",
+    "validation_macro_f1": 0.5530804504137838,
+    "model_type": "lstm"
+  },
+  "keypoint_quality": {
+    "by_source": {
+      "HMDB51": {
+        "keypoint_clips": 422,
+        "clips_with_extraction_metadata": 494,
+        "frame_detection_rate": 0.8165005650878455,
+        "low_confidence_landmark_rate": 0.25603429538876876,
+        "landmark_confidence_available": true,
+        "median_fps": 30.0,
+        "median_clip_seconds": 2.566666666666667,
+        "median_shoulder_width_fraction": 0.12683886662125587,
+        "raw_video_clips_inspected": 494,
+        "raw_video_median_fps": 30.0,
+        "raw_video_median_clip_seconds": 2.6
+      },
+      "own": {
+        "keypoint_clips": 35,
+        "clips_with_extraction_metadata": 35,
+        "frame_detection_rate": 0.9770419760569783,
+        "low_confidence_landmark_rate": 0.08895625506715077,
+        "landmark_confidence_available": true,
+        "median_fps": 29.975092467025007,
+        "median_clip_seconds": 15.328455555555555,
+        "median_shoulder_width_fraction": 0.19752128422260284,
+        "raw_video_clips_inspected": 35,
+        "raw_video_median_fps": 29.975092467025007,
+        "raw_video_median_clip_seconds": 15.328455555555555
+      }
+    },
+    "camera_angle": "Not measurable from saved normalized keypoints; no labels exist.",
+    "camera_distance": "No calibrated distance; new extraction records apparent shoulder width as a proxy.",
+    "limitations": [
+      "Historical .npy files contain normalized x/y/z only, not per-landmark visibility.",
+      "Frame detection rates cover only clips listed in extraction_summary.json.",
+      "Public raw videos are not required for training and may be absent from data/raw."
+    ]
+  },
+  "settings": {
+    "seed": 42,
+    "epochs_max": 40,
+    "window": 30,
+    "stride": 10,
+    "augmentation_conditions": [
+      "none",
+      "flip",
+      "rotation",
+      "scaling",
+      "noise"
+    ],
+    "device": "cpu",
+    "training_seconds": 280.6
+  }
+}

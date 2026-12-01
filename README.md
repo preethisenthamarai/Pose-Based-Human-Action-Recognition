@@ -40,12 +40,20 @@ The code can also import UTD-MHAD (`python main.py prepare-utd`) and supports *s
 
 <!-- DATA:START -->
 - **Clips:** 457 total (standing: 101, waving: 90, walking: 86, clapping: 93, punching_kicking: 87)
-- **Sources:** 422 clips from HMDB51, 0 from UTD-MHAD, 35 own recordings (1 people: p1)
-- **Split (by video / source video):** train 322 / val 65 / test 70 videos
-- **Windows (30 frames, stride 10):** train 2202 / val 510 / test 530
+- **Sources:** 422 HMDB51, 0 UTD-MHAD, 35 own (1 people: p1)
+- **Split by video/source group:** train 322 / val 65 / test 70
+- **Windows:** train 2202 / val 510 / test 530
 <!-- DATA:END -->
 
-## Results
+These counts describe the last successful analysis run. The current workspace
+contains only the 35 own keypoint arrays; the public HMDB51 raw videos remain
+available. Re-run `python main.py extract --force` before reproducing the table.
+
+## Baseline and LSTM results
+
+These results come from `python main.py train` and are evaluated on held-out
+videos. The model/augmentation ablations and source-specific error analysis
+below are generated separately by `python main.py analyze`.
 
 <!-- RESULTS:START -->
 Evaluated on held-out **test videos** that were never seen in training or model selection.
@@ -86,6 +94,113 @@ Confusion matrices:
 ![training curves](results/training_curves.png)
 <!-- RESULTS:END -->
 
+## PoseShift: source gap, model comparison, and augmentation ablation
+
+The original LSTM comparison above is retained as a historical result. Run the
+reproducible experiment below to regenerate the source-specific comparison,
+augmentation ablation, detailed reports, and figures on the current keypoint
+files and deterministic video-level splits. Re-extract first if the generated
+public `.npy` files are absent:
+
+```bash
+python main.py extract --force
+python main.py analyze
+```
+
+The command evaluates logistic regression, the LSTM, and a 1D-CNN with no
+augmentation and with each of horizontal flip, ±10° in-plane rotation, ±10%
+scaling, or Gaussian keypoint noise separately. It writes the results to
+`results/pose_shift_metrics.json`, two figures to `results/pose_shift_*.png`,
+and the one-page findings report to `docs/POSESHIFT_FINDINGS.md`. The demo
+checkpoint is selected by validation macro-F1 and remains loadable by the
+existing real-time demo.
+
+<!-- POSESHIFT_RESULTS:START -->
+### Results from the reproducible PoseShift run
+
+The split is by complete video/source group. Augmentation/model selection is
+based on validation macro-F1; these values are held-out test results. Per-source
+macro-F1 averages only classes with test support; unsupported classes are n/a.
+Scores are window-level, and overlapping windows from one video are correlated.
+
+| Model | Augmentation | Overall accuracy | Overall macro-F1 | Public accuracy | Public macro-F1 | Own accuracy | Own macro-F1 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Logistic regression | none | 42.3% | 0.418 | 45.7% | 0.427 | 37.4% | 0.394 |
+| Logistic regression | flip | 37.7% | 0.366 | 39.9% | 0.367 | 34.7% | 0.352 |
+| Logistic regression | rotation | 42.1% | 0.413 | 43.4% | 0.401 | 40.2% | 0.410 |
+| Logistic regression | scaling | 41.1% | 0.405 | 44.1% | 0.408 | 37.0% | 0.389 |
+| Logistic regression | noise | 42.3% | 0.417 | 45.3% | 0.421 | 37.9% | 0.397 |
+| LSTM | none | 65.8% | 0.630 | 54.0% | 0.489 | 82.6% | 0.779 |
+| LSTM | flip | 67.7% | 0.635 | 50.8% | 0.466 | 91.8% | 0.906 |
+| LSTM | rotation | 60.9% | 0.574 | 49.5% | 0.454 | 77.2% | 0.757 |
+| LSTM | scaling | 64.0% | 0.618 | 53.4% | 0.499 | 79.0% | 0.720 |
+| LSTM | noise | 60.2% | 0.582 | 51.8% | 0.481 | 72.1% | 0.679 |
+| 1D-CNN | none | 60.6% | 0.584 | 54.7% | 0.505 | 68.9% | 0.735 |
+| 1D-CNN | flip | 68.7% | 0.658 | 54.3% | 0.514 | 89.0% | 0.902 |
+| 1D-CNN | rotation | 69.4% | 0.657 | 54.7% | 0.504 | 90.4% | 0.844 |
+| 1D-CNN | scaling | 59.1% | 0.581 | 56.6% | 0.516 | 62.6% | 0.667 |
+| 1D-CNN | noise | 63.0% | 0.609 | 55.9% | 0.513 | 73.1% | 0.725 |
+
+Per-class LSTM precision, recall and F1, evaluated separately
+for each test source. A class absent from a source's test split is n/a, not 0:
+
+| Source | Action | Precision | Recall | F1 | Windows |
+|---|---|---:|---:|---:|---:|
+| own | standing | 0.812 | 1.000 | 0.897 | 26 |
+| own | waving | 1.000 | 0.930 | 0.964 | 100 |
+| own | walking | 1.000 | 0.643 | 0.783 | 42 |
+| own | clapping | 0.873 | 0.941 | 0.906 | 51 |
+| own | punching_kicking | n/a | n/a | n/a | 0 |
+| public | standing | 0.507 | 0.597 | 0.548 | 57 |
+| public | waving | 0.407 | 0.225 | 0.289 | 49 |
+| public | walking | 0.509 | 0.540 | 0.524 | 50 |
+| public | clapping | 0.596 | 0.844 | 0.699 | 77 |
+| public | punching_kicking | 0.418 | 0.295 | 0.346 | 78 |
+
+**Most frequent LSTM confusions**
+
+- **own:** waving → punching_kicking (7); walking → clapping (7); walking → punching_kicking (5); walking → standing (3); clapping → standing (3).
+- **public:** punching_kicking → clapping (28); waving → walking (24); punching_kicking → standing (19); walking → punching_kicking (13); standing → punching_kicking (11).
+
+**Keypoint/video diagnostics** (`n/a` means the saved artifacts do not contain
+the measurement; it is not interpreted as zero):
+
+Low-confidence landmark rate means visibility below 0.5 among landmarks in
+detected frames; frame detection rate is detected raw frames divided by all raw
+frames.
+
+| Source | Keypoint clips | Frame detection rate | Low-confidence landmark rate | Median FPS | Median clip seconds | Apparent shoulder width | Clips with metadata |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| HMDB51 | 422 | 81.7% | 25.6% | 30.000 | 2.600 | 0.127 | 494 |
+| own | 35 | 97.7% | 8.9% | 29.975 | 15.328 | 0.198 | 35 |
+
+![Source confusion matrices](results/pose_shift_confusion_by_source.png)
+
+![Accuracy and macro-F1 by source](results/pose_shift_accuracy_by_source.png)
+
+Demo checkpoint selected on validation: **LSTM /
+none** (macro-F1
+0.553).
+
+
+<!-- POSESHIFT_RESULTS:END -->
+
+**Data limitations:** historical `.npy` files retain normalized coordinates,
+not per-landmark MediaPipe visibility. This checkout has public HMDB51 source
+videos in `data/raw` but currently only 35 own keypoint arrays, so regenerate
+the public keypoints before running the new comparison:
+
+```bash
+python main.py extract --force
+python main.py analyze
+```
+
+New extraction summaries record frame detection, FPS, dimensions, duration,
+low-visibility landmark counts, and apparent shoulder width as an uncalibrated
+distance proxy. Camera angle still needs manual labels or controlled capture.
+Treat the own-recording score as a same-person/same-room result, not a
+new-person generalization estimate.
+
 ## Limitations
 
 - **Small, self-collected dataset.** A few people, rooms and camera angles; results will not automatically generalise to unseen people or settings.
@@ -116,6 +231,7 @@ More people and environments; additional actions (running, falling, hands up, sq
 │   ├── models.py           # LSTM + checkpoint helpers
 │   ├── extract.py          # videos -> keypoints
 │   ├── train.py            # baseline + LSTM + evaluation
+│   ├── analysis.py         # source/model/augmentation experiments
 │   ├── record.py           # record clips from the webcam
 │   ├── hmdb51.py           # import matching HMDB51 classes
 │   ├── utd.py              # import matching UTD-MHAD actions
@@ -154,6 +270,7 @@ python main.py check                                   # count clips per action 
 python main.py record --action all --person p1         # (optional) record every action with the webcam
 python main.py extract                                 # videos -> normalised keypoints
 python main.py train                                   # baseline + LSTM + evaluation
+python main.py analyze                                 # PoseShift comparison + findings report
 python main.py report                                  # write results into this README
 python main.py demo                                    # live webcam demo (ESC to quit)
 python main.py demo --save demo.mp4                    # also save the annotated video

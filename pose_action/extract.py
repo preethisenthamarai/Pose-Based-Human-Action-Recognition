@@ -1,11 +1,14 @@
 """Step 2: run MediaPipe Pose on every raw video and save normalised keypoints."""
 import json
+import re
 
 import cv2
 import numpy as np
 
 from . import config
-from .features import normalize, results_to_array
+from .features import (
+    L_SHOULDER, R_SHOULDER, normalize, results_to_array, results_to_visibility,
+)
 
 
 def _import_mediapipe():
@@ -30,9 +33,12 @@ def list_videos():
 
 
 def extract_video(path, pose):
-    """Returns (array of shape (n_detected, 99), total_frames)."""
+    """Return pose features, frame count, and detection-quality metadata."""
     cap = cv2.VideoCapture(str(path))
-    frames, total = [], 0
+    frames, visibility, shoulder_widths, total = [], [], [], 0
+    fps = cap.get(cv2.CAP_PROP_FPS)
+    width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
+    height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
     while True:
         ok, img = cap.read()
         if not ok:
@@ -44,10 +50,30 @@ def extract_video(path, pose):
             img = cv2.resize(img, (int(w * scale), int(h * scale)))
         res = pose.process(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
         if res.pose_landmarks:
-            frames.append(normalize(results_to_array(res.pose_landmarks)))
+            landmarks = results_to_array(res.pose_landmarks)
+            frames.append(normalize(landmarks))
+            visibility.append(results_to_visibility(res.pose_landmarks))
+            shoulder_widths.append(float(np.linalg.norm(
+                landmarks[L_SHOULDER][:2] - landmarks[R_SHOULDER][:2])))
     cap.release()
-    return (np.array(frames, dtype=np.float32) if frames
-            else np.zeros((0, config.FEATURES), np.float32)), total
+    detected = len(frames)
+    low_confidence = int(np.count_nonzero(np.asarray(visibility) < 0.5))
+    observations = detected * config.NUM_LANDMARKS
+    quality = {
+        "fps": float(fps) if fps > 0 else None,
+        "width": width or None,
+        "height": height or None,
+        "duration_seconds": total / fps if fps > 0 else None,
+        "low_confidence_landmarks": low_confidence,
+        "landmark_observations": observations,
+        "low_confidence_landmark_rate": (
+            low_confidence / observations if observations else None),
+        "median_shoulder_width_fraction": (
+            float(np.median(shoulder_widths)) if shoulder_widths else None),
+    }
+    array = (np.array(frames, dtype=np.float32) if frames
+             else np.zeros((0, config.FEATURES), np.float32))
+    return array, total, quality
 
 
 def run(force=False):
@@ -61,7 +87,15 @@ def run(force=False):
 
     config.DATA_KEYPOINTS.mkdir(parents=True, exist_ok=True)
     config.RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    summary, skipped = [], []
+    summary, quality_summary, skipped = [], [], []
+    summary_path = config.RESULTS_DIR / "extraction_summary.json"
+    previous_processed, previous_quality = {}, {}
+    if summary_path.exists():
+        previous = json.loads(summary_path.read_text(encoding="utf-8"))
+        for record in previous.get("processed", []):
+            previous_processed[_video_key(record.get("video", ""))] = record
+        for record in previous.get("quality", previous.get("processed", [])):
+            previous_quality[_video_key(record.get("video", ""))] = record
     print(f"Found {len(videos)} videos. Extracting keypoints...\n")
 
     with mp_pose.Pose(static_image_mode=False, model_complexity=1,
@@ -70,26 +104,41 @@ def run(force=False):
             out = config.DATA_KEYPOINTS / f"{action}__{path.stem}.npy"
             if out.exists() and not force:
                 print(f"[{i}/{len(videos)}] {action}/{path.name}: already done, skipping")
+                key = _video_key(f"{action}/{path.name}")
+                record = previous_quality.get(key)
+                if record:
+                    quality_summary.append(record)
+                processed_record = previous_processed.get(key)
+                if processed_record:
+                    summary.append(processed_record)
                 continue
             pose.reset() if hasattr(pose, "reset") else None   # fresh tracking per clip
-            arr, total = extract_video(path, pose)
+            arr, total, quality = extract_video(path, pose)
             rate = len(arr) / total if total else 0.0
+            record = {"video": f"{action}/{path.name}", "frames": total,
+                      "detected": int(len(arr)), "detection_rate": round(rate, 3),
+                      "usable": len(arr) >= config.WINDOW, **quality}
+            quality_summary.append(record)
             if len(arr) < config.WINDOW:
                 print(f"[{i}/{len(videos)}] {action}/{path.name}: SKIPPED "
                       f"(only {len(arr)} usable frames - body not visible?)")
                 skipped.append(str(path.relative_to(config.ROOT)))
                 continue
             np.save(out, arr)
-            summary.append({"video": f"{action}/{path.name}", "frames": total,
-                            "detected": int(len(arr)), "detection_rate": round(rate, 3)})
+            summary.append(record)
             print(f"[{i}/{len(videos)}] {action}/{path.name}: {len(arr)}/{total} frames "
                   f"({rate:.0%} detected)")
 
-    (config.RESULTS_DIR / "extraction_summary.json").write_text(
-        json.dumps({"processed": summary, "skipped": skipped}, indent=2))
+    summary_path.write_text(
+        json.dumps({"processed": summary, "quality": quality_summary,
+                    "skipped": skipped}, indent=2))
     print(f"\nDone. Processed {len(summary)} videos, skipped {len(skipped)}.")
     if skipped:
         print("Skipped videos (re-record these with your full body visible):")
         for s in skipped:
             print("  -", s)
     print("\nNext step:  python main.py train")
+
+
+def _video_key(video):
+    return re.sub(r"[\\/]+", "/", str(video)).lower()

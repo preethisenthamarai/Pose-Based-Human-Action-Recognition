@@ -120,6 +120,6 @@
     "mirror_augmentation": true,
     "weight_decay": 0.0001,
     "class_weights": true,
-    "train_seconds": 51.9
+    "train_seconds": 45.8
   }
 }

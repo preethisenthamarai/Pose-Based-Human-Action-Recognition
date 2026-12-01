@@ -8,6 +8,7 @@ Usage:
     python main.py record --action all --person p1   # every action in turn
     python main.py extract                       # videos -> keypoints
     python main.py train                         # baseline + LSTM + evaluation
+    python main.py analyze                      # PoseShift model/augmentation comparison
     python main.py report                        # fill README with your results
     python main.py demo                          # live webcam inference
     python main.py gif                           # outputs/demo.mp4 -> docs/demo.gif
@@ -45,6 +46,10 @@ def main():
     t = sub.add_parser("train", help="train baseline + LSTM and evaluate")
     t.add_argument("--epochs", type=int, default=config.EPOCHS)
 
+    experiment = sub.add_parser("analyze", help="run the reproducible PoseShift comparison")
+    experiment.add_argument("--epochs", type=int, default=config.EPOCHS,
+                            help=f"maximum neural-model epochs (default {config.EPOCHS})")
+
     sub.add_parser("report", help="write dataset/results/demo into README.md")
 
     d = sub.add_parser("demo", help="live inference with skeleton + label")
@@ -80,6 +85,8 @@ def main():
         from pose_action import extract; extract.run(force=a.force)
     elif a.cmd == "train":
         from pose_action import train; train.run(epochs=a.epochs)
+    elif a.cmd == "analyze":
+        from pose_action import analysis; analysis.run(epochs=a.epochs)
     elif a.cmd == "report":
         from pose_action import report; report.run()
     elif a.cmd == "demo":

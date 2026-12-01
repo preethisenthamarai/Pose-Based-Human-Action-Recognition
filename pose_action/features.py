@@ -39,6 +39,11 @@ def results_to_array(pose_landmarks) -> np.ndarray:
     return np.array([[p.x, p.y, p.z] for p in pose_landmarks.landmark], dtype=np.float32)
 
 
+def results_to_visibility(pose_landmarks) -> np.ndarray:
+    """Return MediaPipe visibility for each landmark in a detected frame."""
+    return np.array([p.visibility for p in pose_landmarks.landmark], dtype=np.float32)
+
+
 def mirror_windows(X: np.ndarray) -> np.ndarray:
     """Horizontally mirror windows of shape (N, T, 99).
 
